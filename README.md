@@ -12,10 +12,11 @@ Notebooks that look for the story behind the standings. The analysis covers the 
 | [NFL/penalties on the offense.ipynb](NFL/penalties%20on%20the%20offense.ipynb) | How much does a penalty on the offense hurt its chance of scoring? |
 | [NFL/penalties on the defense.ipynb](NFL/penalties%20on%20the%20defense.ipynb) | How much does a penalty on the defense help the offense score? |
 | [NFL/best and worst drive events.ipynb](NFL/best%20and%20worst%20drive%20events.ipynb) | What are the best and worst things that can happen to a drive? |
+| [NFL/when sacks and penalties happen.ipynb](NFL/when%20sacks%20and%20penalties%20happen.ipynb) | Do sacks and penalties cluster at certain points in the game or half? |
 | Victory ranker: [college basketball](College%20Basketball/victory-ranker/README.md), [NFL](NFL/victory-ranker/README.md), [college football](College%20Football/victory-ranker/README.md) | Which wins were the most dominant, the hardest fought, or the hardest to explain, based on the lead throughout the game? |
 | [scrape logos.ipynb](scrape%20logos.ipynb) | Setup: downloads the logos used in the charts and builds the team tables |
 
-The NHL notebooks and the four NFL drive notebooks are saved here without their charts, because the charts show trademarked team logos. Run them to see the results. The victory rankers include their charts, findings and setup steps in their own folders.
+The NHL notebooks and the five NFL drive notebooks are saved here without their charts, because the charts show trademarked team logos. Run them to see the results. The victory rankers include their charts, findings and setup steps in their own folders.
 
 ## What the Pythagorean notebook found
 
@@ -33,6 +34,7 @@ Based on 61,310 regular-season drives from 2016 through week 16 of 2026. Scoring
 - **A sack is one of the worst things that can happen to a drive.** Drives score 24 points less often after one. Only intentional grounding, at 26 points, ranks lower, and the two are too close to separate.
 - **Defensive pass interference is worth about as much as a 20-yard gain.** Drives score 23 points more often after it, and 22 points more often after a gain of 20 or more yards.
 - **Offensive penalties cost less than sacks.** An accepted one lowers scoring by about 9 points. Accepted defensive penalties raise it by about 16.
+- **Games start quietly.** Sacks and penalties are least common in the first minute. Defensive penalties rise in the last two minutes of each half, led by pass interference.
 - **Declined penalties mostly reflect the play.** Teams usually decline when the play already went their way.
 - **Bouncing back doesn't look like a team trait.** Within a season, differences in how teams respond to sacks and penalties are about what luck alone would produce.
 
