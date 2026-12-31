@@ -1,16 +1,16 @@
-game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
-2025_17_PHI_BUF,2025-12-28,Philadelphia Eagles,Buffalo Bills,13-12,1,28982,8.0506,False,False,NFC East,AFC East,PHI,BUF,21,2,away,3600,47,False,Week 17,85.0000,276.5000,191.5000
-2025_17_LA_ATL,2025-12-29,Atlanta Falcons,Los Angeles Rams,27-24,3,34268,9.5189,False,False,NFC South,NFC West,ATL,LA,1,14,home,3600,51,False,Week 17,67.0000,230.5000,163.5000
-2025_09_ATL_NE,2025-11-02,New England Patriots,Atlanta Falcons,24-23,1,21131,5.8697,False,False,AFC East,NFC South,NE,ATL,17,1,home,3600,54,False,Week 9,117.5000,276.5000,159.0000
-2025_03_NYJ_TB,2025-09-21,Tampa Bay Buccaneers,New York Jets,29-27,2,24942,6.9283,False,False,NFC South,AFC East,TB,NYJ,27,20,home,3600,56,False,Week 3,103.0000,261.0000,158.0000
-2025_18_CAR_TB,2026-01-03,Tampa Bay Buccaneers,Carolina Panthers,16-14,2,21131,5.8697,False,False,NFC South,NFC South,TB,CAR,27,29,home,3600,49,False,Week 18,117.5000,261.0000,143.5000
-2025_02_CAR_ARI,2025-09-14,Arizona Cardinals,Carolina Panthers,27-22,5,45158,12.5439,False,False,NFC West,NFC South,ARI,CAR,22,29,home,3600,49,False,Week 2,41.0000,184.0000,143.0000
-2025_17_HOU_LAC,2025-12-27,Houston Texans,Los Angeles Chargers,20-16,4,38055,10.5708,False,False,AFC South,AFC West,HOU,LAC,34,24,away,3600,47,False,Week 17,55.0000,198.0000,143.0000
-2025_19_HOU_PIT,2026-01-12,Houston Texans,Pittsburgh Steelers,30-6,24,10841,3.0114,False,False,AFC South,AFC North,HOU,PIT,34,23,away,3600,47,False,Wild Card,178.0000,35.0000,-143.0000
-2025_05_WAS_LAC,2025-10-05,Washington Commanders,Los Angeles Chargers,27-10,17,3266,0.9072,False,False,NFC East,AFC West,WAS,LAC,28,24,away,3600,60,False,Week 5,214.0000,71.5000,-142.5000
-2025_11_SEA_LA,2025-11-16,Los Angeles Rams,Seattle Seahawks,21-19,2,21007,5.8353,False,False,NFC West,NFC West,LA,SEA,14,26,home,3600,49,False,Week 11,119.0000,261.0000,142.0000
-2025_04_MIN_PIT,2025-09-28,Pittsburgh Steelers,Minnesota Vikings,24-21,3,27028,7.5078,False,True,AFC North,NFC North,PIT,MIN,23,16,neutral,3600,57,False,Week 4,95.0000,230.5000,135.5000
-2025_17_NO_TEN,2025-12-28,New Orleans Saints,Tennessee Titans,34-26,8,-17034,-4.7317,False,False,NFC South,AFC South,NO,TEN,18,10,away,3600,51,False,Week 17,271.0000,137.5000,-133.5000
-2025_18_DET_CHI,2026-01-04,Detroit Lions,Chicago Bears,19-16,3,25314,7.0317,False,False,NFC North,NFC North,DET,CHI,8,3,away,3600,48,False,Week 18,102.0000,230.5000,128.5000
-2025_13_NO_MIA,2025-11-30,Miami Dolphins,New Orleans Saints,21-17,4,31506,8.7517,False,False,AFC East,NFC South,MIA,NO,15,18,home,3600,50,False,Week 13,70.0000,198.0000,128.0000
-2025_10_JAX_HOU,2025-11-09,Houston Texans,Jacksonville Jaguars,36-29,7,-37830,-10.5083,False,False,AFC South,AFC South,HOU,JAX,34,30,home,3600,48,False,Week 10,283.0000,155.5000,-127.5000
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,avg_gap,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+2025_17_PHI_BUF,2025-12-28,Philadelphia Eagles,Buffalo Bills,13-12,1,28982,8.0506,8.0506,False,False,NFC East,AFC East,PHI,BUF,21,2,away,3600,47,False,Week 17,85.0000,276.5000,191.5000
+2025_17_LA_ATL,2025-12-29,Atlanta Falcons,Los Angeles Rams,27-24,3,34268,9.5189,9.5189,False,False,NFC South,NFC West,ATL,LA,1,14,home,3600,51,False,Week 17,67.0000,230.5000,163.5000
+2025_09_ATL_NE,2025-11-02,New England Patriots,Atlanta Falcons,24-23,1,21131,5.8697,5.8697,False,False,AFC East,NFC South,NE,ATL,17,1,home,3600,54,False,Week 9,117.5000,276.5000,159.0000
+2025_03_NYJ_TB,2025-09-21,Tampa Bay Buccaneers,New York Jets,29-27,2,24942,6.9283,7.9172,False,False,NFC South,AFC East,TB,NYJ,27,20,home,3600,56,False,Week 3,103.0000,261.0000,158.0000
+2025_18_CAR_TB,2026-01-03,Tampa Bay Buccaneers,Carolina Panthers,16-14,2,21131,5.8697,5.8697,False,False,NFC South,NFC South,TB,CAR,27,29,home,3600,49,False,Week 18,117.5000,261.0000,143.5000
+2025_02_CAR_ARI,2025-09-14,Arizona Cardinals,Carolina Panthers,27-22,5,45158,12.5439,12.5439,False,False,NFC West,NFC South,ARI,CAR,22,29,home,3600,49,False,Week 2,41.0000,184.0000,143.0000
+2025_17_HOU_LAC,2025-12-27,Houston Texans,Los Angeles Chargers,20-16,4,38055,10.5708,10.5708,False,False,AFC South,AFC West,HOU,LAC,34,24,away,3600,47,False,Week 17,55.0000,198.0000,143.0000
+2025_19_HOU_PIT,2026-01-12,Houston Texans,Pittsburgh Steelers,30-6,24,10841,3.0114,4.2681,False,False,AFC South,AFC North,HOU,PIT,34,23,away,3600,47,False,Wild Card,178.0000,35.0000,-143.0000
+2025_05_WAS_LAC,2025-10-05,Washington Commanders,Los Angeles Chargers,27-10,17,3266,0.9072,7.4978,False,False,NFC East,AFC West,WAS,LAC,28,24,away,3600,60,False,Week 5,214.0000,71.5000,-142.5000
+2025_11_SEA_LA,2025-11-16,Los Angeles Rams,Seattle Seahawks,21-19,2,21007,5.8353,5.8353,False,False,NFC West,NFC West,LA,SEA,14,26,home,3600,49,False,Week 11,119.0000,261.0000,142.0000
+2025_04_MIN_PIT,2025-09-28,Pittsburgh Steelers,Minnesota Vikings,24-21,3,27028,7.5078,8.0561,False,True,AFC North,NFC North,PIT,MIN,23,16,neutral,3600,57,False,Week 4,95.0000,230.5000,135.5000
+2025_17_NO_TEN,2025-12-28,New Orleans Saints,Tennessee Titans,34-26,8,-17034,-4.7317,5.8150,False,False,NFC South,AFC South,NO,TEN,18,10,away,3600,51,False,Week 17,271.0000,137.5000,-133.5000
+2025_18_DET_CHI,2026-01-04,Detroit Lions,Chicago Bears,19-16,3,25314,7.0317,7.0317,False,False,NFC North,NFC North,DET,CHI,8,3,away,3600,48,False,Week 18,102.0000,230.5000,128.5000
+2025_13_NO_MIA,2025-11-30,Miami Dolphins,New Orleans Saints,21-17,4,31506,8.7517,8.7517,False,False,AFC East,NFC South,MIA,NO,15,18,home,3600,50,False,Week 13,70.0000,198.0000,128.0000
+2025_10_JAX_HOU,2025-11-09,Houston Texans,Jacksonville Jaguars,36-29,7,-37830,-10.5083,10.5256,False,False,AFC South,AFC South,HOU,JAX,34,30,home,3600,48,False,Week 10,283.0000,155.5000,-127.5000

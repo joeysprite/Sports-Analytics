@@ -1,6 +1,6 @@
 # Victory ranker: college football, 2025
 
-Scores wins between FBS teams in the 2025 season by how thoroughly the winner controlled the game, not just by the final margin. The main ranking is **avg_lead**: the winner's lead, averaged over the 60 minutes of regulation. A negative value means the winner mostly trailed. The metric is explained in full in the [college basketball version](../../College%20Basketball/victory-ranker/README.md).
+Scores wins between FBS teams in the 2025 season by how thoroughly the winner controlled the game, not just by the final margin. The main ranking is **avg_lead**: the winner's lead, averaged over the 60 minutes of regulation. A negative value means the winner mostly trailed. **avg_gap** ignores who is ahead, so its lowest values are the hardest-fought games. Both are explained in full in the [college basketball version](../../College%20Basketball/victory-ranker/README.md).
 
 ![Final margin against average lead, college football](output/scatter_abbreviations.png)
 
@@ -8,6 +8,7 @@ Scores wins between FBS teams in the 2025 season by how thoroughly the winner co
 
 - **Most dominant win:** Notre Dame 70-7 Syracuse, an average lead of 46.9. Notre Dame led 35-0 after one quarter.
 - **Win with the lowest average lead:** Troy 48-41 Texas State in overtime, at -10.9. Troy trailed by as many as 21 and never led in regulation.
+- **Hardest-fought win:** San Diego State 6-3 Northern Illinois, an average gap of 0.4 points. It was tied for all but about seven minutes.
 - **About 1 in 6 winners** (16%) trailed on average.
 - The correlation between average lead and final margin is 0.84.
 
@@ -52,6 +53,7 @@ Every excluded game is listed in `output/excluded_games.csv`. One is a playoff s
 
 ## Limitations
 
+- **The hardest-fought list favors low-scoring games.** A 6-3 game can't get far from even.
 - **The metric ignores when the lead happened.** A 10-point lead in the first quarter counts the same as one in the last minute.
 - **It does not adjust for opponent strength.** Many of the most dominant wins are strong teams beating much weaker ones.
 - It averages points, not the chance of winning.
@@ -66,7 +68,7 @@ The metric, quality checks and charts are shared with basketball, so download th
 cd "College Basketball/victory-ranker"
 pip install -r requirements.txt
 python ranker.py cfb      # downloads the data, then writes the tables and charts to College Football/victory-ranker/output/
-python hand_check.py cfb  # recomputes three games independently
+python hand_check.py cfb  # recomputes four games independently
 pytest
 ```
 

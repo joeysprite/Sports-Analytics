@@ -1,16 +1,16 @@
-game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
-401808225,2026-02-07,Oklahoma,Vanderbilt,92-91,1,30722,12.8008,False,False,SEC,SEC,OU,VAN,201,238,away,2400,33,False,,900.0000,5488.5000,4588.5000
-401817618,2026-01-11,Green Bay,Northern Kentucky,80-78,2,30204,12.5850,False,False,Horizon League,Horizon League,GB,NKU,2739,94,home,2400,35,False,,938.0000,5213.0000,4275.0000
-401817221,2025-11-13,Kansas State,California,99-96,3,33730,14.0542,False,False,Big 12,ACC,KSU,CAL,2306,25,home,2400,32,False,,734.0000,4896.5000,4162.5000
-401812926,2025-12-21,Clemson,Cincinnati,68-65,3,32202,13.4175,False,True,ACC,Big 12,CLEM,CIN,228,2132,neutral,2400,36,False,Greenville Winter Invitational,816.0000,4896.5000,4080.5000
-401820783,2026-03-04,Florida State,Pittsburgh,75-74,1,24025,10.0104,False,False,ACC,ACC,FSU,PITT,52,221,away,2400,35,False,,1482.0000,5488.5000,4006.5000
-401822921,2026-01-28,Seton Hall,Xavier,86-68,18,-5427,-2.2612,False,False,Big East,Big East,HALL,XAV,2550,2752,home,2400,33,False,,5235.0000,1294.0000,-3941.0000
-401830214,2026-02-15,Belmont,Murray State,87-70,17,-7414,-3.0892,False,False,Missouri Valley,Missouri Valley,BEL,MUR,2057,93,away,2400,37,False,,5350.0000,1414.5000,-3935.5000
-401823914,2026-01-17,Radford,Longwood,85-83,2,25630,10.6792,False,False,Big South,Big South,RAD,LONG,2515,2344,home,2400,33,False,,1328.5000,5213.0000,3884.5000
-401807661,2026-01-01,West Georgia,Bellarmine,87-85,2,24334,10.1392,False,False,Atlantic Sun,Atlantic Sun,WGA,BELL,2698,91,home,2400,36,False,,1447.0000,5213.0000,3766.0000
-401828668,2026-02-21,Alcorn State,Jackson State,83-65,18,-3615,-1.5063,False,False,SWAC,SWAC,ALCN,JKST,2016,2296,home,2400,34,False,,5057.0000,1294.0000,-3763.0000
-401825562,2026-03-07,Minnesota,Northwestern,67-66,1,21711,9.0463,False,False,Big Ten,Big Ten,MINN,NU,135,77,home,2400,41,False,,1730.5000,5488.5000,3758.0000
-401823230,2025-11-25,Florida Gulf Coast,Rice,78-63,15,-11182,-4.1415,True,False,Atlantic Sun,American,FGCU,RICE,526,242,home,2700,35,False,Coconut Hoops - Tarpon Bay Division,5453.0000,1701.5000,-3751.5000
-401808620,2026-01-17,Old Dominion,App State,75-73,2,23942,9.9758,False,False,Sun Belt,Sun Belt,ODU,APP,295,2026,away,2400,36,False,,1489.0000,5213.0000,3724.0000
-401827076,2026-02-09,Florida A&M,Prairie View A&M,100-96,4,32079,13.3663,False,False,SWAC,SWAC,FAMU,PV,50,2504,home,2400,34,False,,826.0000,4544.0000,3718.0000
-401808596,2026-01-03,Georgia State,Coastal Carolina,89-71,18,-2421,-1.0088,False,False,Sun Belt,Sun Belt,GAST,CCU,2247,324,away,2400,60,False,,4960.0000,1294.0000,-3666.0000
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,avg_gap,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401808225,2026-02-07,Oklahoma,Vanderbilt,92-91,1,30722,12.8008,12.8008,False,False,SEC,SEC,OU,VAN,201,238,away,2400,33,False,,900.0000,5488.5000,4588.5000
+401817618,2026-01-11,Green Bay,Northern Kentucky,80-78,2,30204,12.5850,12.5850,False,False,Horizon League,Horizon League,GB,NKU,2739,94,home,2400,35,False,,938.0000,5213.0000,4275.0000
+401817221,2025-11-13,Kansas State,California,99-96,3,33730,14.0542,14.2625,False,False,Big 12,ACC,KSU,CAL,2306,25,home,2400,32,False,,734.0000,4896.5000,4162.5000
+401812926,2025-12-21,Clemson,Cincinnati,68-65,3,32202,13.4175,13.4175,False,True,ACC,Big 12,CLEM,CIN,228,2132,neutral,2400,36,False,Greenville Winter Invitational,816.0000,4896.5000,4080.5000
+401820783,2026-03-04,Florida State,Pittsburgh,75-74,1,24025,10.0104,10.0104,False,False,ACC,ACC,FSU,PITT,52,221,away,2400,35,False,,1482.0000,5488.5000,4006.5000
+401822921,2026-01-28,Seton Hall,Xavier,86-68,18,-5427,-2.2612,8.0904,False,False,Big East,Big East,HALL,XAV,2550,2752,home,2400,33,False,,5235.0000,1294.0000,-3941.0000
+401830214,2026-02-15,Belmont,Murray State,87-70,17,-7414,-3.0892,7.9325,False,False,Missouri Valley,Missouri Valley,BEL,MUR,2057,93,away,2400,37,False,,5350.0000,1414.5000,-3935.5000
+401823914,2026-01-17,Radford,Longwood,85-83,2,25630,10.6792,10.6792,False,False,Big South,Big South,RAD,LONG,2515,2344,home,2400,33,False,,1328.5000,5213.0000,3884.5000
+401807661,2026-01-01,West Georgia,Bellarmine,87-85,2,24334,10.1392,10.1392,False,False,Atlantic Sun,Atlantic Sun,WGA,BELL,2698,91,home,2400,36,False,,1447.0000,5213.0000,3766.0000
+401828668,2026-02-21,Alcorn State,Jackson State,83-65,18,-3615,-1.5063,6.0663,False,False,SWAC,SWAC,ALCN,JKST,2016,2296,home,2400,34,False,,5057.0000,1294.0000,-3763.0000
+401825562,2026-03-07,Minnesota,Northwestern,67-66,1,21711,9.0463,9.1288,False,False,Big Ten,Big Ten,MINN,NU,135,77,home,2400,41,False,,1730.5000,5488.5000,3758.0000
+401823230,2025-11-25,Florida Gulf Coast,Rice,78-63,15,-11182,-4.1415,5.7348,True,False,Atlantic Sun,American,FGCU,RICE,526,242,home,2700,35,False,Coconut Hoops - Tarpon Bay Division,5453.0000,1701.5000,-3751.5000
+401808620,2026-01-17,Old Dominion,App State,75-73,2,23942,9.9758,9.9758,False,False,Sun Belt,Sun Belt,ODU,APP,295,2026,away,2400,36,False,,1489.0000,5213.0000,3724.0000
+401827076,2026-02-09,Florida A&M,Prairie View A&M,100-96,4,32079,13.3663,13.4646,False,False,SWAC,SWAC,FAMU,PV,50,2504,home,2400,34,False,,826.0000,4544.0000,3718.0000
+401808596,2026-01-03,Georgia State,Coastal Carolina,89-71,18,-2421,-1.0088,4.5529,False,False,Sun Belt,Sun Belt,GAST,CCU,2247,324,away,2400,60,False,,4960.0000,1294.0000,-3666.0000

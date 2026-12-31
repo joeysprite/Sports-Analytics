@@ -1,4 +1,4 @@
-"""Lead-over-time charts and the margin vs. average lead scatter."""
+"""Lead and score charts for one game, and the margin vs. average lead scatter."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -9,31 +9,60 @@ from PIL import Image
 INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
 AHEAD, BEHIND = "#257de0", "#e0403a"  # winner leading, winner trailing
 DOTS = "#b8b8b8"
+LOSER = "#8a8a8a"
 STYLE = {"font.size": 11, "axes.edgecolor": MUTED, "axes.labelcolor": MUTED, "xtick.color": MUTED,
          "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False,
          "figure.facecolor": "white"}
 
 
+def score_lines(game, steps):
+    """Return (minutes, winner's score, loser's score), ending when the clock does."""
+    score_at = {0: (0, 0), **{t: (won, lost) for t, won, lost in steps}}
+    won, lost = np.array([*score_at.values(), list(score_at.values())[-1]]).T
+    return np.array([*score_at, game.seconds_played]) / 60, won, lost
+
+
+def timed_overtime(game, sport):
+    return game.overtime and game.seconds_played / 60 > sport["regulation_minutes"]
+
+
+def push_apart(low, high, limits, needed):
+    """Points to move each of two labels so that they sit at least `needed` points apart."""
+    height = 5.2 * 72 * 0.68  # of the plot area, set by subplots_adjust
+    return max(0, needed - (high - low) / (limits[1] - limits[0]) * height) / 2
+
+
+def finish_chart(fig, ax, game, heading, sport):
+    """The parts the lead and score charts share: time axis, title and credit."""
+    minutes, regulation = game.seconds_played / 60, sport["regulation_minutes"]
+    extra = timed_overtime(game, sport)
+    lines_at = [*sport["breaks"], *([regulation] if extra else [])]
+    ax.set_xlabel(f"Minutes played (vertical line{'s' if len(lines_at) > 1 else ''}: {sport['breaks_label']}"
+                  + (" and overtime)" if extra else ")"))
+    for minute in lines_at:
+        ax.axvline(minute, color=MUTED, lw=0.8, alpha=0.5, zorder=0)
+    ax.set_xticks([*range(0, regulation + 1, 10), *range(regulation + 5, int(minutes) + 1, 5)])
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    overtime = " (OT)" if game.overtime else ""
+    fig.text(0.02, 0.965, heading, fontsize=14, fontweight="bold", va="top")
+    fig.text(0.02, 0.905, f"{game.winner} {game.final_score} {game.loser}{overtime}, "
+             f"{pd.Timestamp(game.date):%b %d, %Y}. Blue: the winner led. Red: it trailed.",
+             fontsize=10.5, color=MUTED, va="top")
+    fig.text(0.02, 0.015, sport["credit"], fontsize=8.5, color=MUTED)
+
+
 def lead_chart(game, steps, heading, sport):
     """The winner's lead through the game. Blue area minus red area is control_total."""
-    end = game.seconds_played
-    margin_at = {0: 0, **dict(steps)}
-    margins = list(margin_at.values())
-    times = np.array([*margin_at, end]) / 60
-    margins = np.array([*margins, margins[-1]])
-    minutes = end / 60
-    regulation = sport["regulation_minutes"]
-    timed_overtime = game.overtime and minutes > regulation
-    lines_at = [*sport["breaks"], *([regulation] if timed_overtime else [])]
+    times, won, lost = score_lines(game, steps)
+    margins, minutes = won - lost, times[-1]
     final = game.final_margin  # after an untimed overtime, this is not the last margin on the clock
 
     with plt.rc_context(STYLE):
         fig, ax = plt.subplots(figsize=(10, 5.2))
         low, high = min(margins.min(), 0), max(margins.max(), final)
         pad = (high - low) * 0.12
-        ax.set(xlim=(0, minutes), ylim=(low - pad, high + pad), ylabel=f"{game.winner} lead",
-               xlabel=f"Minutes played (vertical line{'s' if len(lines_at) > 1 else ''}: {sport['breaks_label']}"
-                      + (" and overtime)" if timed_overtime else ")"))
+        ax.set(xlim=(0, minutes), ylim=(low - pad, high + pad), ylabel=f"{game.winner} lead")
         for color, base, height in ((AHEAD, 0, high + pad), (BEHIND, low - pad, pad - low)):
             half = Rectangle((0, base), minutes, height, transform=ax.transData)
             area = ax.fill_between(times, margins, 0, step="post", color=color, alpha=0.25, lw=0)
@@ -45,23 +74,40 @@ def lead_chart(game, steps, heading, sport):
         if final != margins[-1]:
             ax.plot([minutes, minutes], [margins[-1], final], color=AHEAD, lw=1.5, ls=":", clip_on=False)
         ax.plot(minutes, final, "o", color=AHEAD, ms=6, zorder=4, clip_on=False)
+        shift = push_apart(*sorted((game.avg_lead, final)), ax.get_ylim(), 28)
         for value, text in ((game.avg_lead, f"Average lead\n{game.avg_lead:+.1f}"),
                             (final, f"Final margin\n{final:+d}"
-                             + (" in overtime" if game.overtime and not timed_overtime else ""))):
-            ax.annotate(text, (minutes, value), xytext=(9, 0), textcoords="offset points", va="center",
-                        fontsize=10, annotation_clip=False)
-        for minute in lines_at:
-            ax.axvline(minute, color=MUTED, lw=0.8, alpha=0.5, zorder=0)
-        ax.set_xticks([*range(0, regulation + 1, 10), *range(regulation + 5, int(minutes) + 1, 5)])
-        ax.grid(axis="y", color=GRID, lw=0.8)
-        ax.set_axisbelow(True)
-        overtime = " (OT)" if game.overtime else ""
-        fig.text(0.02, 0.965, heading, fontsize=14, fontweight="bold", va="top")
-        fig.text(0.02, 0.905, f"{game.winner} {game.final_score} {game.loser}{overtime}, "
-                 f"{pd.Timestamp(game.date):%b %d, %Y}. Blue: the winner led. Red: it trailed.",
-                 fontsize=10.5, color=MUTED, va="top")
-        fig.text(0.02, 0.015, sport["credit"], fontsize=8.5, color=MUTED)
+                             + (" in overtime" if game.overtime and not timed_overtime(game, sport) else ""))):
+            ax.annotate(text, (minutes, value), xytext=(9, shift if value == max(game.avg_lead, final) else -shift),
+                        textcoords="offset points", va="center", fontsize=10, annotation_clip=False)
+        finish_chart(fig, ax, game, heading, sport)
         fig.subplots_adjust(left=0.08, right=0.86, top=0.83, bottom=0.15)
+    return fig
+
+
+def score_chart(game, steps, heading, sport):
+    """Both teams' scores through the game. The shaded area is the same one the lead chart shows."""
+    times, won, lost = score_lines(game, steps)
+    minutes = times[-1]
+    finals = [int(score) for score in game.final_score.split("-")]
+
+    with plt.rc_context(STYLE):
+        fig, ax = plt.subplots(figsize=(10, 5.2))
+        ax.set(xlim=(0, minutes), ylim=(0, finals[0] * 1.08), ylabel="Points")
+        ax.fill_between(times, lost, np.maximum(won, lost), step="post", color=AHEAD, alpha=0.25, lw=0)
+        ax.fill_between(times, lost, np.minimum(won, lost), step="post", color=BEHIND, alpha=0.25, lw=0)
+        apart = push_apart(finals[1], finals[0], ax.get_ylim(), 15)
+        for name, scores, final, color, shift in ((game.loser, lost, finals[1], LOSER, -apart),
+                                                  (game.winner, won, finals[0], INK, apart)):
+            ax.step(times, scores, where="post", color=color, lw=2, zorder=3)
+            if final != scores[-1]:  # points from an untimed overtime
+                ax.plot([minutes, minutes], [scores[-1], final], color=color, lw=1.5, ls=":", clip_on=False)
+            ax.plot(minutes, final, "o", color=color, ms=6, zorder=4, clip_on=False)
+            ax.annotate(f"{name} {final}", (minutes, final), xytext=(9, shift), textcoords="offset points",
+                        va="center", fontsize=10, fontweight="bold" if name == game.winner else "normal",
+                        annotation_clip=False)
+        finish_chart(fig, ax, game, heading, sport)
+        fig.subplots_adjust(left=0.08, right=0.80, top=0.83, bottom=0.15)
     return fig
 
 
@@ -168,16 +214,21 @@ def scatter(games, lists, use_logos, sport):
     return fig
 
 
-def lead_charts(season, lists):
+def game_charts(season, lists):
+    """A lead chart and a score chart for the top game of each list."""
     headings = {
         "dominant": "Most dominant win of the season",
         "how_did_they_win": "How did they win that?",
         "disagreements": "Biggest gap between average lead and final margin",
+        "hardest_fought": "Hardest-fought win of the season",
     }
     figures = {}
     for name, heading in headings.items():
         game = next(lists[name].itertuples())
-        figures[f"lead_{name}"] = lead_chart(game, season["steps"][game.game_id], heading, season["sport"])
+        if name == "hardest_fought":
+            heading += f": an average gap of {game.avg_gap:.1f} points"
+        for kind, draw in (("lead", lead_chart), ("scores", score_chart)):
+            figures[f"{kind}_{name}"] = draw(game, season["steps"][game.game_id], heading, season["sport"])
     return figures
 
 
@@ -185,7 +236,7 @@ def save_all(season, lists):
     """Save every chart. The logo version is for local use: .gitignore keeps it out of the repo."""
     sport = season["sport"]
     sport["output"].mkdir(parents=True, exist_ok=True)
-    figures = lead_charts(season, lists)
+    figures = game_charts(season, lists)
     figures["scatter_abbreviations"] = scatter(season["games"], lists, False, sport)
     if (sport["logos"] / "logos").exists():
         figures["scatter_logos"] = scatter(season["games"], lists, True, sport)

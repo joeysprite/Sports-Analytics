@@ -55,7 +55,8 @@ def score_season(loader):
         if reasons:
             # For games excluded only for timing, record what the metric would have been
             excluded.append({**base, "main_reason": reasons[0], "all_reasons": "; ".join(reasons),
-                             "longest_gap": gap, "avg_lead_if_kept": control.avg_lead if control else None})
+                             "longest_gap": gap, "avg_lead_if_kept": control.avg_lead if control else None,
+                             "avg_gap_if_kept": control.avg_gap if control else None})
             continue
         repaired.extend({**base, **repair} for repair in repairs)
 
@@ -70,7 +71,7 @@ def score_season(loader):
             "game_id": game["game_id"], "date": game["date"], "winner": game[w], "loser": game[l],
             "final_score": f"{game[f'{w}_score']}-{game[f'{l}_score']}",
             "final_margin": game[f"{w}_score"] - game[f"{l}_score"],
-            "control_total": control.control_total, "avg_lead": control.avg_lead,
+            "control_total": control.control_total, "avg_lead": control.avg_lead, "avg_gap": control.avg_gap,
             "overtime": game["overtime"], "neutral_site": game["neutral_site"],
             "winner_conference": game[f"{w}_conference"], "loser_conference": game[f"{l}_conference"],
             "winner_abbr": game[f"{w}_abbr"], "loser_abbr": game[f"{l}_abbr"],
@@ -79,8 +80,8 @@ def score_season(loader):
             "seconds_played": seconds, "longest_gap": gap, "score_repaired": bool(repairs),
             "event": game["event"],
         })
-        sign = 1 if w == "home" else -1
-        steps_by_game[game["game_id"]] = [(t, sign * (h - a)) for t, h, a in steps]
+        # (elapsed, winner's score, loser's score), for the charts
+        steps_by_game[game["game_id"]] = [(t, h, a) if w == "home" else (t, a, h) for t, h, a in steps]
 
     table = pd.DataFrame(results)
     # Tied games share the average of their ranks: 1 = most dominant, or largest margin
@@ -94,7 +95,7 @@ def score_season(loader):
         "sport": loader.SPORT, "games": table, "scope": scope, "first_period": first_period,
         "steps": steps_by_game,
         "excluded": pd.DataFrame(excluded, columns=columns + ["main_reason", "all_reasons", "longest_gap",
-                                                              "avg_lead_if_kept"]).sort_values("game_id"),
+                                                              "avg_lead_if_kept", "avg_gap_if_kept"]).sort_values("game_id"),
         "repaired": pd.DataFrame(repaired, columns=columns + ["elapsed", "last_score", "score_used"]),
     }
 
@@ -105,6 +106,7 @@ def rankings(games, top=25, disagreements=15):
         "dominant": games.head(top),
         "how_did_they_win": games.sort_values(["avg_lead", "game_id"]).head(top),
         "disagreements": games.loc[size.sort_values(ascending=False, kind="stable").index].head(disagreements),
+        "hardest_fought": games.sort_values(["avg_gap", "game_id"]).head(top),
     }
 
 
@@ -116,7 +118,8 @@ def save_tables(season, extra=None):
     tables = {
         "games": season["games"], "excluded_games": season["excluded"], "repaired_scores": season["repaired"],
         "top25_dominant": lists["dominant"], "top25_how_did_they_win": lists["how_did_they_win"],
-        "top15_rank_disagreements": lists["disagreements"], **(extra or {}),
+        "top15_rank_disagreements": lists["disagreements"], "top25_hardest_fought": lists["hardest_fought"],
+        **(extra or {}),
     }
     for name, table in tables.items():
         table.to_csv(output / f"{name}.csv", index=False, float_format="%.4f", encoding="utf-8")

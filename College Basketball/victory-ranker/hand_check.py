@@ -1,8 +1,8 @@
-"""Recompute three real games directly from the raw play-by-play and show the work.
+"""Recompute four real games directly from the raw play-by-play and show the work.
 
 This deliberately shares no code with the metric, the loaders or the quality
 checks. It reads the clock text itself, lists every score change, and adds up
-the margin one second at a time. The result is compared with games.csv.
+the margin one second at a time, with and without its sign. The result is compared with games.csv.
 
 Run after ranker.py: `python hand_check.py mbb` (or nfl, or cfb).
 Writes hand_checks.md next to that sport's games.csv.
@@ -22,16 +22,19 @@ CHECKS = {  # date, winner, loser, why it was chosen
         ("2026-03-07", "Duquesne", "Richmond", "lowest average lead of the season"),
         ("2026-03-29", "UConn", "Duke", "NCAA tournament game decided at the end"),
         ("2025-11-25", "Florida Gulf Coast", "Rice", "overtime, and a 15-point win by a team that mostly trailed"),
+        ("2026-03-07", "NJIT", "Maine", "hardest-fought win of the season"),
     ],
     "nfl": [
         ("2025-10-05", "Tennessee Titans", "Arizona Cardinals", "lowest average lead of the season"),
         ("2025-12-28", "Philadelphia Eagles", "Buffalo Bills", "biggest gap between average lead and final margin"),
         ("2025-11-23", "Kansas City Chiefs", "Indianapolis Colts", "overtime that ended before its clock ran out"),
+        ("2025-09-21", "San Francisco 49ers", "Arizona Cardinals", "hardest-fought win of the season"),
     ],
     "cfb": [
         ("2025-10-11", "Troy", "Texas State", "lowest average lead of the season, and overtime"),
         ("2025-11-22", "Notre Dame", "Syracuse", "most dominant win of the season"),
         ("2025-11-01", "Texas", "Vanderbilt", "biggest gap between average lead and final margin"),
+        ("2025-09-27", "San Diego State", "Northern Illinois", "hardest-fought win of the season"),
     ],
 }
 
@@ -88,12 +91,13 @@ def work_through(scores, length, home_won):
         by_second[elapsed] = ((home, away) if home_won else (away, home), label)
 
     # Method 1: add up the margin one second at a time
-    total, margin = 0, 0
+    total, gap, margin = 0, 0, 0
     for second in range(length):
         if second in by_second:
             won, lost = by_second[second][0]
             margin = won - lost
         total += margin
+        gap += abs(margin)
 
     # Method 2: list each score change and how long that score lasted
     changes, previous = [(0, (0, 0), scores[0][3])], (0, 0)
@@ -108,14 +112,14 @@ def work_through(scores, length, home_won):
         running += (won - lost) * held
         lines.append(f"| {label} | {elapsed} | {won}-{lost} | {won - lost:+d} | {held} "
                      f"| {(won - lost) * held:+,} | {running:+,} |")
-    return total, running, lines
+    return total, running, gap, lines
 
 
 def main(sport="mbb"):
     read_scores = {"mbb": mbb_scores, "nfl": nfl_scores, "cfb": cfb_scores}[sport]
     games = pd.read_csv(OUTPUT[sport] / "games.csv")
     report = ["# Hand checks", "",
-              "Three real games, recomputed from the raw play-by-play by `hand_check.py`, which shares no code "
+              "Four real games, recomputed from the raw play-by-play by `hand_check.py`, which shares no code "
               "with the metric. Each table lists every score change, winner's score first.", ""]
     if sport == "nfl":
         report += ["The clock on a play is when it started, so a score counts from the clock on the next row.", ""]
@@ -124,16 +128,19 @@ def main(sport="mbb"):
     for date, winner, loser, why in CHECKS[sport]:
         game = next(games[(games.date == date) & (games.winner == winner) & (games.loser == loser)].itertuples())
         scores, length, final = read_scores(game.game_id)
-        by_second, by_change, lines = work_through(scores, length, final[0] > final[1])
+        by_second, by_change, gap, lines = work_through(scores, length, final[0] > final[1])
         assert by_second == by_change == game.control_total, (by_second, by_change, game.control_total)
         assert f"{max(final)}-{min(final)}" == game.final_score
         assert length == game.seconds_played
         assert abs(by_change / length - game.avg_lead) < 1e-3
+        assert abs(gap / length - game.avg_gap) < 1e-3
         summary = [f"## {winner} {game.final_score} {loser}, {date}", "", f"Chosen because: {why}.", "",
                    "| Method | control_total |", "|---|---|", f"| Second by second | {by_second:,} |",
                    f"| Score change by score change (table below) | {by_change:,} |",
                    f"| `lead_metric.py` | {game.control_total:,} |", "",
-                   f"avg_lead = {by_change:,} / {length:,} seconds = **{by_change / length:.4f}**", ""]
+                   f"avg_lead = {by_change:,} / {length:,} seconds = **{by_change / length:.4f}**", "",
+                   f"avg_gap = {gap:,} / {length:,} seconds = **{gap / length:.4f}** (the same sum, counting every "
+                   "margin as positive)", ""]
         print("\n".join(summary))
         report += summary + ["| Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |",
                              "|---|---|---|---|---|---|---|", *lines, ""]

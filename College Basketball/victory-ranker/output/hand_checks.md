@@ -1,6 +1,6 @@
 # Hand checks
 
-Three real games, recomputed from the raw play-by-play by `hand_check.py`, which shares no code with the metric. Each table lists every score change, winner's score first.
+Four real games, recomputed from the raw play-by-play by `hand_check.py`, which shares no code with the metric. Each table lists every score change, winner's score first.
 
 ## Duquesne 79-77 Richmond, 2026-03-07
 
@@ -13,6 +13,8 @@ Chosen because: lowest average lead of the season.
 | `lead_metric.py` | -35,084 |
 
 avg_lead = -35,084 / 2,400 seconds = **-14.6183**
+
+avg_gap = 35,084 / 2,400 seconds = **14.6183** (the same sum, counting every margin as positive)
 
 | Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
 |---|---|---|---|---|---|---|
@@ -98,6 +100,8 @@ Chosen because: NCAA tournament game decided at the end.
 | `lead_metric.py` | -23,141 |
 
 avg_lead = -23,141 / 2,400 seconds = **-9.6421**
+
+avg_gap = 23,345 / 2,400 seconds = **9.7271** (the same sum, counting every margin as positive)
 
 | Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
 |---|---|---|---|---|---|---|
@@ -185,6 +189,8 @@ Chosen because: overtime, and a 15-point win by a team that mostly trailed.
 
 avg_lead = -11,182 / 2,700 seconds = **-4.1415**
 
+avg_gap = 15,484 / 2,700 seconds = **5.7348** (the same sum, counting every margin as positive)
+
 | Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
 |---|---|---|---|---|---|---|
 | 1st 20:00 | 0 | 0-0 | +0 | 121 | +0 | +0 |
@@ -256,3 +262,78 @@ avg_lead = -11,182 / 2,700 seconds = **-4.1415**
 | OT1 1:06 | 2634 | 74-63 | +11 | 13 | +143 | -11,925 |
 | OT1 0:53 | 2647 | 76-63 | +13 | 26 | +338 | -11,587 |
 | OT1 0:27 | 2673 | 78-63 | +15 | 27 | +405 | -11,182 |
+
+## NJIT 60-58 Maine, 2026-03-07
+
+Chosen because: hardest-fought win of the season.
+
+| Method | control_total |
+|---|---|
+| Second by second | 2,182 |
+| Score change by score change (table below) | 2,182 |
+| `lead_metric.py` | 2,182 |
+
+avg_lead = 2,182 / 2,400 seconds = **0.9092**
+
+avg_gap = 3,610 / 2,400 seconds = **1.5042** (the same sum, counting every margin as positive)
+
+| Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
+|---|---|---|---|---|---|---|
+| 1st 20:00 | 0 | 0-0 | +0 | 37 | +0 | +0 |
+| 1st 19:23 | 37 | 0-2 | -2 | 33 | -66 | -66 |
+| 1st 18:50 | 70 | 2-2 | +0 | 50 | +0 | -66 |
+| 1st 18:00 | 120 | 4-2 | +2 | 61 | +122 | +56 |
+| 1st 16:59 | 181 | 4-4 | +0 | 50 | +0 | +56 |
+| 1st 16:09 | 231 | 6-4 | +2 | 75 | +150 | +206 |
+| 1st 14:54 | 306 | 6-6 | +0 | 54 | +0 | +206 |
+| 1st 14:00 | 360 | 8-6 | +2 | 64 | +128 | +334 |
+| 1st 12:56 | 424 | 11-6 | +5 | 17 | +85 | +419 |
+| 1st 12:39 | 441 | 11-9 | +2 | 33 | +66 | +485 |
+| 1st 12:06 | 474 | 13-9 | +4 | 17 | +68 | +553 |
+| 1st 11:49 | 491 | 13-12 | +1 | 93 | +93 | +646 |
+| 1st 10:16 | 584 | 16-12 | +4 | 60 | +240 | +886 |
+| 1st 9:16 | 644 | 16-13 | +3 | 21 | +63 | +949 |
+| 1st 8:55 | 665 | 16-15 | +1 | 22 | +22 | +971 |
+| 1st 8:33 | 687 | 17-15 | +2 | 19 | +38 | +1,009 |
+| 1st 8:14 | 706 | 17-17 | +0 | 14 | +0 | +1,009 |
+| 1st 8:00 | 720 | 19-17 | +2 | 53 | +106 | +1,115 |
+| 1st 7:07 | 773 | 19-18 | +1 | 37 | +37 | +1,152 |
+| 1st 6:30 | 810 | 21-18 | +3 | 15 | +45 | +1,197 |
+| 1st 6:15 | 825 | 21-21 | +0 | 52 | +0 | +1,197 |
+| 1st 5:23 | 877 | 23-21 | +2 | 26 | +52 | +1,249 |
+| 1st 4:57 | 903 | 23-23 | +0 | 107 | +0 | +1,249 |
+| 1st 3:10 | 1010 | 23-25 | -2 | 14 | -28 | +1,221 |
+| 1st 2:56 | 1024 | 25-25 | +0 | 26 | +0 | +1,221 |
+| 1st 2:30 | 1050 | 27-25 | +2 | 25 | +50 | +1,271 |
+| 1st 2:05 | 1075 | 30-25 | +5 | 42 | +210 | +1,481 |
+| 1st 1:23 | 1117 | 30-26 | +4 | 2 | +8 | +1,489 |
+| 1st 1:21 | 1119 | 30-29 | +1 | 36 | +36 | +1,525 |
+| 1st 0:45 | 1155 | 32-29 | +3 | 65 | +195 | +1,720 |
+| 2nd 19:40 | 1220 | 34-29 | +5 | 15 | +75 | +1,795 |
+| 2nd 19:25 | 1235 | 34-31 | +3 | 48 | +144 | +1,939 |
+| 2nd 18:37 | 1283 | 36-31 | +5 | 23 | +115 | +2,054 |
+| 2nd 18:14 | 1306 | 36-34 | +2 | 35 | +70 | +2,124 |
+| 2nd 17:39 | 1341 | 36-37 | -1 | 142 | -142 | +1,982 |
+| 2nd 15:17 | 1483 | 37-37 | +0 | 71 | +0 | +1,982 |
+| 2nd 14:06 | 1554 | 37-39 | -2 | 24 | -48 | +1,934 |
+| 2nd 13:42 | 1578 | 39-39 | +0 | 70 | +0 | +1,934 |
+| 2nd 12:32 | 1648 | 39-41 | -2 | 72 | -144 | +1,790 |
+| 2nd 11:20 | 1720 | 39-43 | -4 | 55 | -220 | +1,570 |
+| 2nd 10:25 | 1775 | 42-43 | -1 | 66 | -66 | +1,504 |
+| 2nd 9:19 | 1841 | 44-43 | +1 | 34 | +34 | +1,538 |
+| 2nd 8:45 | 1875 | 46-43 | +3 | 29 | +87 | +1,625 |
+| 2nd 8:16 | 1904 | 46-45 | +1 | 17 | +17 | +1,642 |
+| 2nd 7:59 | 1921 | 47-45 | +2 | 57 | +114 | +1,756 |
+| 2nd 7:02 | 1978 | 47-47 | +0 | 34 | +0 | +1,756 |
+| 2nd 6:28 | 2012 | 49-47 | +2 | 19 | +38 | +1,794 |
+| 2nd 6:09 | 2031 | 49-49 | +0 | 26 | +0 | +1,794 |
+| 2nd 5:43 | 2057 | 51-49 | +2 | 105 | +210 | +2,004 |
+| 2nd 3:58 | 2162 | 51-51 | +0 | 79 | +0 | +2,004 |
+| 2nd 2:39 | 2241 | 54-51 | +3 | 18 | +54 | +2,058 |
+| 2nd 2:21 | 2259 | 54-53 | +1 | 42 | +42 | +2,100 |
+| 2nd 1:39 | 2301 | 54-54 | +0 | 22 | +0 | +2,100 |
+| 2nd 1:17 | 2323 | 56-54 | +2 | 21 | +42 | +2,142 |
+| 2nd 0:56 | 2344 | 56-56 | +0 | 25 | +0 | +2,142 |
+| 2nd 0:31 | 2369 | 58-56 | +2 | 20 | +40 | +2,182 |
+| 2nd 0:11 | 2389 | 58-58 | +0 | 11 | +0 | +2,182 |
+| 2nd 0:00 | 2400 | 60-58 | +2 | 0 | +0 | +2,182 |

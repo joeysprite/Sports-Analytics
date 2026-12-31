@@ -1,0 +1,26 @@
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,avg_gap,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401760380,2025-09-27,San Diego State,Northern Illinois,6-3,3,-1305,-0.3625,0.3625,False,False,Mountain West,Mid-American,SDSU,NIU,21,2459,away,3600,55,False,Week 5,671.0000,688.0000,17.0000
+401756848,2025-08-28,UCF,Jacksonville State,17-10,7,-151,-0.0419,0.5453,False,False,Big 12,Conference USA,UCF,JXST,2116,55,home,3600,350,False,Week 1,663.0000,539.0000,-124.0000
+401762488,2025-10-18,Tulane,Army,24-17,7,-1926,-0.5350,0.7833,False,False,American Athletic,American Athletic,TULN,ARMY,2655,349,home,3600,613,False,Week 8,678.0000,539.0000,-139.0000
+401754573,2025-10-25,Virginia,North Carolina,17-16,1,3633,1.0092,1.0092,True,False,ACC,ACC,UVA,UNC,258,153,away,3600,74,False,Week 9,633.0000,769.0000,136.0000
+401779841,2025-12-20,Miami,Texas A&M,10-3,7,3881,1.0781,1.0781,False,False,ACC,SEC,MIA,TA&M,2390,245,away,3600,56,False,College Football Playoff First Round Game,628.0000,539.0000,-89.0000
+401752752,2025-10-25,Vanderbilt,Missouri,17-10,7,2745,0.7625,1.0808,False,False,SEC,SEC,VAN,MIZ,238,142,home,3600,232,False,Week 9,641.0000,539.0000,-102.0000
+401756846,2025-08-23,Iowa State,Kansas State,24-21,3,4220,1.1722,1.1722,False,True,Big 12,Big 12,ISU,KSU,66,2306,neutral,3600,53,False,Aer Lingus College Football Classic,623.0000,688.0000,65.0000
+401754374,2025-08-29,Wake Forest,Kennesaw State,10-9,1,3178,0.8828,1.3272,False,False,ACC,Conference USA,WAKE,KENN,154,338,home,3600,63,False,Week 1,636.0000,769.0000,133.0000
+401762852,2025-11-04,Ohio,Miami (OH),24-20,4,588,0.1633,1.4567,False,False,Mid-American,Mid-American,OHIO,M-OH,195,193,home,3600,378,False,Week 11,656.0000,630.5000,-25.5000
+401754585,2025-11-08,California,Louisville,29-26,3,-13,-0.0036,1.8003,True,False,ACC,ACC,CAL,LOU,25,97,away,3600,62,False,Week 11,662.0000,688.0000,26.0000
+401762508,2025-11-15,East Carolina,Memphis,31-27,4,-1965,-0.5458,1.8092,False,False,American Athletic,American Athletic,ECU,MEM,151,235,home,3600,225,False,Week 12,680.0000,630.5000,-49.5000
+401752816,2025-09-06,Michigan State,Boston College,42-40,2,836,0.2322,1.8161,True,False,Big Ten,ACC,MSU,BC,127,103,home,3600,353,False,Week 2,654.0000,743.5000,89.5000
+401760374,2025-09-20,Fresno State,Hawai'i,23-21,2,-857,-0.2381,1.8636,False,False,Mountain West,Mountain West,FRES,HAW,278,62,away,3600,117,False,Week 4,668.0000,743.5000,75.5000
+401752789,2025-11-29,Oklahoma,LSU,17-13,4,-2586,-0.7183,1.8806,False,False,SEC,SEC,OU,LSU,201,99,home,3600,212,False,Week 14,684.0000,630.5000,-53.5000
+401752866,2025-10-11,Northwestern,Penn State,22-21,1,-1253,-0.3481,1.9397,False,False,Big Ten,Big Ten,NU,PSU,77,213,away,3600,354,False,Week 7,670.0000,769.0000,99.0000
+401762503,2025-11-08,Army,Temple,14-13,1,3976,1.1044,1.9411,False,False,American Athletic,American Athletic,ARMY,TEM,349,218,home,3600,59,False,Week 11,624.0000,769.0000,145.0000
+401752943,2025-11-01,Oregon State,Washington State,10-7,3,-2848,-0.7911,1.9911,False,False,Pac-12,Pac-12,ORST,WSU,204,265,home,3600,58,False,Week 10,688.0000,688.0000,0.0000
+401752684,2025-09-06,South Florida,Florida,18-16,2,-4326,-1.2017,1.9928,False,False,American Athletic,SEC,USF,FLA,58,57,away,3600,49,False,Week 2,697.0000,743.5000,46.5000
+401756896,2025-09-20,Arizona State,Baylor,27-24,3,6802,1.8894,2.0078,False,False,Big 12,Big 12,ASU,BAY,9,239,away,3600,75,False,Week 4,600.0000,688.0000,88.0000
+401752844,2025-09-19,Iowa,Rutgers,38-28,10,-610,-0.1694,2.1872,False,False,Big Ten,Big Ten,IOWA,RUTG,2294,164,away,3600,96,False,Week 4,665.0000,467.5000,-197.5000
+401760392,2025-10-18,Air Force,Wyoming,24-21,3,-1681,-0.4669,2.2414,False,False,Mountain West,Mountain West,AF,WYO,2005,2751,home,3600,47,False,Week 8,676.0000,688.0000,12.0000
+401762789,2025-08-28,Wyoming,Akron,10-0,10,8222,2.2839,2.2839,False,False,Mountain West,Mid-American,WYO,AKR,2751,2006,away,3600,55,False,Week 1,590.0000,467.5000,-122.5000
+401754581,2025-11-01,SMU,Miami,26-20,6,-7210,-2.0028,2.4139,True,False,ACC,ACC,SMU,MIA,2567,2390,home,3600,56,False,Week 10,715.0000,585.5000,-129.5000
+401761625,2025-10-11,James Madison,Louisiana,24-14,10,2774,0.7706,2.4661,False,False,Sun Belt,Sun Belt,JMU,UL,256,309,home,3600,232,False,Week 7,640.0000,467.5000,-172.5000
+401752713,2025-09-20,Missouri,South Carolina,29-20,9,2125,0.5903,2.4675,False,False,SEC,SEC,MIZ,SC,142,2579,home,3600,92,False,Week 4,647.0000,488.5000,-158.5000

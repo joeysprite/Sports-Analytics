@@ -1,0 +1,26 @@
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,avg_gap,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+2025_03_ARI_SF,2025-09-21,San Francisco 49ers,Arizona Cardinals,16-15,1,1312,0.3644,1.0194,False,False,NFC West,NFC West,SF,ARI,25,22,home,3600,49,False,Week 3,226.0000,276.5000,50.5000
+2025_20_LA_CHI,2026-01-18,Los Angeles Rams,Chicago Bears,20-17,3,6069,1.4111,1.5087,True,False,NFC West,NFC North,LA,CHI,14,3,away,4301,53,False,Divisional,203.0000,230.5000,27.5000
+2025_09_JAX_LV,2025-11-02,Jacksonville Jaguars,Las Vegas Raiders,30-29,1,-503,-0.1202,1.6021,True,False,AFC South,AFC West,JAX,LV,30,13,away,4184,55,False,Week 9,231.0000,276.5000,45.5000
+2025_10_PHI_GB,2025-11-10,Philadelphia Eagles,Green Bay Packers,10-7,3,6316,1.7544,1.7544,False,False,NFC East,NFC North,PHI,GB,21,9,away,3600,50,False,Week 10,199.0000,230.5000,31.5000
+2025_01_TEN_DEN,2025-09-07,Denver Broncos,Tennessee Titans,20-12,8,2711,0.7531,1.8014,False,False,AFC West,AFC South,DEN,TEN,7,10,home,3600,51,False,Week 1,218.0000,137.5000,-80.5000
+2025_01_SF_SEA,2025-09-07,San Francisco 49ers,Seattle Seahawks,17-13,4,-1479,-0.4108,1.8058,False,False,NFC West,NFC West,SF,SEA,25,26,away,3600,47,False,Week 1,236.0000,198.0000,-38.0000
+2025_18_KC_LV,2026-01-04,Las Vegas Raiders,Kansas City Chiefs,14-12,2,2153,0.5981,1.8908,False,False,AFC West,AFC West,LV,KC,13,12,home,3600,47,False,Week 18,222.0000,261.0000,39.0000
+2025_11_KC_DEN,2025-11-16,Denver Broncos,Kansas City Chiefs,22-19,3,4802,1.3339,1.9122,False,False,AFC West,AFC West,DEN,KC,7,12,home,3600,51,False,Week 11,205.0000,230.5000,25.5000
+2025_05_MIN_CLE,2025-10-05,Minnesota Vikings,Cleveland Browns,21-17,4,-3663,-1.0175,2.1531,False,True,NFC North,AFC North,MIN,CLE,16,5,neutral,3600,48,False,Week 5,245.0000,198.0000,-47.0000
+2025_06_DAL_CAR,2025-10-12,Carolina Panthers,Dallas Cowboys,30-27,3,-1355,-0.3764,2.1781,False,False,NFC South,NFC East,CAR,DAL,29,6,home,3600,48,False,Week 6,235.0000,230.5000,-4.5000
+2025_06_DEN_NYJ,2025-10-12,Denver Broncos,New York Jets,13-11,2,3155,0.8764,2.2575,False,True,AFC West,AFC East,DEN,NYJ,7,20,neutral,3600,53,False,Week 6,216.0000,261.0000,45.0000
+2025_05_NE_BUF,2025-10-05,New England Patriots,Buffalo Bills,23-20,3,6922,1.9228,2.2939,False,False,AFC East,AFC East,NE,BUF,17,2,away,3600,47,False,Week 5,195.0000,230.5000,35.5000
+2025_16_MIN_NYG,2025-12-21,Minnesota Vikings,New York Giants,16-13,3,8420,2.3389,2.3389,False,False,NFC North,NFC East,MIN,NYG,16,19,away,3600,51,False,Week 16,187.0000,230.5000,43.5000
+2025_18_WAS_PHI,2026-01-04,Washington Commanders,Philadelphia Eagles,24-17,7,-3228,-0.8967,2.3428,False,False,NFC East,NFC East,WAS,PHI,28,21,away,3600,49,False,Week 18,242.0000,155.5000,-86.5000
+2025_09_CAR_GB,2025-11-02,Carolina Panthers,Green Bay Packers,16-13,3,6503,1.8064,2.3581,False,False,NFC South,NFC North,CAR,GB,29,9,away,3600,63,False,Week 9,197.5000,230.5000,33.0000
+2025_15_IND_SEA,2025-12-14,Seattle Seahawks,Indianapolis Colts,18-16,2,-8046,-2.2350,2.3661,False,False,NFC West,AFC South,SEA,IND,26,11,home,3600,48,False,Week 15,252.0000,261.0000,9.0000
+2025_14_NO_TB,2025-12-07,New Orleans Saints,Tampa Bay Buccaneers,24-20,4,2062,0.5728,2.4544,False,False,NFC South,NFC South,NO,TB,18,27,away,3600,49,False,Week 14,223.0000,198.0000,-25.0000
+2025_11_WAS_MIA,2025-11-16,Miami Dolphins,Washington Commanders,16-13,3,-2298,-0.6133,2.4804,True,True,AFC East,NFC East,MIA,WAS,15,28,neutral,3747,51,False,Week 11,239.0000,230.5000,-8.5000
+2025_07_GB_ARI,2025-10-19,Green Bay Packers,Arizona Cardinals,27-23,4,-8257,-2.2936,2.5381,False,False,NFC North,NFC West,GB,ARI,9,22,away,3600,49,False,Week 7,254.0000,198.0000,-56.0000
+2025_10_LV_DEN,2025-11-06,Denver Broncos,Las Vegas Raiders,10-7,3,-3732,-1.0367,2.5450,False,False,AFC West,AFC West,DEN,LV,7,13,home,3600,66,False,Week 10,246.0000,230.5000,-15.5000
+2025_13_ATL_NYJ,2025-11-30,New York Jets,Atlanta Falcons,27-24,3,2355,0.6542,2.5697,False,False,AFC East,NFC South,NYJ,ATL,20,1,home,3600,47,False,Week 13,221.0000,230.5000,9.5000
+2025_01_CIN_CLE,2025-09-07,Cincinnati Bengals,Cleveland Browns,17-16,1,8231,2.2864,2.5886,False,False,AFC North,AFC North,CIN,CLE,4,5,away,3600,48,False,Week 1,189.0000,276.5000,87.5000
+2025_17_DEN_KC,2025-12-25,Denver Broncos,Kansas City Chiefs,20-13,7,-1587,-0.4408,2.6508,False,False,AFC West,AFC West,DEN,KC,7,12,away,3600,51,False,Week 17,237.0000,155.5000,-81.5000
+2025_17_CHI_SF,2025-12-28,San Francisco 49ers,Chicago Bears,42-38,4,5439,1.5108,2.7092,False,False,NFC West,NFC North,SF,CHI,25,3,home,3600,51,False,Week 17,202.0000,198.0000,-4.0000
+2025_19_SF_PHI,2026-01-11,San Francisco 49ers,Philadelphia Eagles,23-19,4,-1090,-0.3028,2.7256,False,False,NFC West,NFC East,SF,PHI,25,21,away,3600,48,False,Wild Card,232.0000,198.0000,-34.0000

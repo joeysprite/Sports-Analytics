@@ -3,9 +3,11 @@
 margin(t)      winner's score minus loser's score at elapsed game time t
 control_total  integral of margin(t) over the game, in point-seconds
 avg_lead       control_total / seconds played
+avg_gap        the same average, ignoring who is ahead: the mean of |margin(t)|
 
 "Winner" always means the team that won the final result, so a winner who mostly
-trailed gets a negative value.
+trailed gets a negative value. avg_gap is never negative: near 0, the score stayed
+close all game. avg_lead can't show that, because a big lead for each team cancels out.
 """
 from typing import NamedTuple, Sequence
 
@@ -14,6 +16,7 @@ class Control(NamedTuple):
     winner: str  # "home" or "away"
     control_total: int
     avg_lead: float
+    avg_gap: float
 
 
 def margin_steps(times: Sequence[int], home: Sequence[int], away: Sequence[int],
@@ -53,5 +56,7 @@ def score_control(times: Sequence[int], home: Sequence[int], away: Sequence[int]
     winner = "home" if final_home > final_away else "away"
     steps = margin_steps(times, home, away, winner)
     ends = [t for t, _ in steps[1:]] + [seconds_played]
-    total = sum(margin * (end - start) for (start, margin), end in zip(steps, ends))
-    return Control(winner, total, total / seconds_played)
+    held = [(margin, end - start) for (start, margin), end in zip(steps, ends)]
+    total = sum(margin * seconds for margin, seconds in held)
+    gap_total = sum(abs(margin) * seconds for margin, seconds in held)
+    return Control(winner, total, total / seconds_played, gap_total / seconds_played)

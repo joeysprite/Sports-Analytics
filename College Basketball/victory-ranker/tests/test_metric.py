@@ -1,6 +1,7 @@
-"""The five required metric cases, plus checks on the clock and the quality rules."""
+"""Made-up games with known answers, plus checks on the clock and the quality rules."""
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -9,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lead_metric import score_control  # noqa: E402
 import ranker  # noqa: E402, F401  (makes the NFL folder importable)
 import cfb_loader  # noqa: E402
+import mbb_loader  # noqa: E402
 import nfl_loader  # noqa: E402
 import quality  # noqa: E402
 from mbb_loader import SPORT, elapsed_seconds, game_length  # noqa: E402
@@ -28,13 +30,14 @@ def test_100_0_from_the_opening_second():
 def test_winner_leads_by_20_throughout():
     result = score_control([0], [20], [0], 20, 0, GAME)
     assert result.control_total == 48_000
-    assert result.avg_lead == 20
+    assert result.avg_lead == result.avg_gap == 20
 
 
 def test_winner_trails_by_10_then_leads_by_1_for_the_last_minute():
     result = score_control([0, 39 * 60], [0, 11], [10, 10], 11, 10, GAME)
     assert result.control_total == -23_340
     assert result.avg_lead == pytest.approx(-9.725)
+    assert result.avg_gap == pytest.approx(9.775)
 
 
 def test_overtime_divides_by_the_full_time_played():
@@ -72,6 +75,95 @@ def test_bad_input_is_rejected(times, final, seconds):
     n = len(times)
     with pytest.raises(ValueError):
         score_control(times, [2] * n, [0] * n, *final, seconds)
+
+
+def test_lead_that_grows_steadily_to_100():
+    # The lead is 1 for the first 24 seconds, then 2, and so on up to 100: the average of 1 to 100 is 50.5
+    result = score_control(range(0, GAME, 24), range(1, 101), [0] * 100, 100, 0, GAME)
+    assert result.avg_lead == result.avg_gap == 50.5
+
+
+def test_gap_does_not_cancel_when_each_team_leads_for_half():
+    # The winner trails by 5 for a half, then leads by 5 for a half: even on average, but never close
+    result = score_control([0, 1200], [0, 10], [5, 5], 10, 5, GAME)
+    assert result.avg_lead == 0
+    assert result.avg_gap == 5
+
+
+def test_gap_of_a_game_tied_until_the_last_second():
+    result = score_control([2399], [2], [0], 2, 0, GAME)
+    assert result.avg_gap == pytest.approx(2 / 2400)
+
+
+def test_gap_is_the_same_for_a_winner_who_always_trails():
+    ahead = score_control([0], [10], [0], 10, 0, GAME)
+    behind = score_control([0, 2399], [0, 11], [10, 10], 11, 10, GAME)
+    assert ahead.avg_gap == 10
+    assert behind.avg_lead == pytest.approx(-(10 * 2399 - 1) / 2400)
+    assert behind.avg_gap == pytest.approx((10 * 2399 + 1) / 2400)
+
+
+# ---------------------------------------------------------------- made-up games through the whole pipeline
+
+def play_made_up_game(sport, changes, final):
+    """Run one made-up game through a sport's clock, quality checks and scoring, as ranker.py does.
+
+    changes is {elapsed seconds: [scores, in order]}. There is also a play every 30 seconds.
+    """
+    length = GAME if sport == "mbb" else 3600
+    period = 1200 if sport == "mbb" else 900
+    plays, score = [(1, period, 0, 0, False)], (0, 0)  # period, seconds left, home, away, scored
+    for t in range(0, length + 1, 30):
+        number = min(t // period, length // period - 1) + 1
+        left = number * period - t
+        for new in changes.get(t, []):
+            plays.append((number, left, *new, True))
+            score = new
+        plays.append((number, left, *score, False))
+
+    loader = {"mbb": mbb_loader, "nfl": nfl_loader, "cfb": cfb_loader}[sport]
+    extra = {}
+    if sport == "mbb":
+        before, rows = 0, []
+        for number, left, home, away, _ in plays:
+            rows.append((elapsed_seconds(number, left), home, away, home + away - before, number))
+            before = home + away
+    elif sport == "nfl":
+        rows = nfl_loader.game_rows([(number, left, home, away, "REG") for number, left, home, away, _ in plays])
+    else:
+        rows, extra["overtime_score"], extra["quarters"] = cfb_loader.split_overtime(
+            [(number, f"{left // 60}:{left % 60:02d}", home, away, scored) for number, left, home, away, scored in plays])
+    game = {"game_id": 1, "date": "2025-01-01", "rows": rows, "periods": length // period, "overtime": False,
+            "seconds_played": length, "neutral_site": False, "event": "", **extra}
+    for side, points in zip(("home", "away"), final):
+        game.update({side: side, f"{side}_score": points, f"{side}_conference": "", f"{side}_abbr": side, f"{side}_id": 0})
+    made_up = SimpleNamespace(SPORT=loader.SPORT, load_season=lambda: ([game], {"in_scope": 1}))
+    if hasattr(loader, "check"):
+        made_up.check = loader.check
+    season = ranker.score_season(made_up)
+    assert season["excluded"].empty
+    return season["games"].iloc[0]
+
+
+@pytest.mark.parametrize("sport, total", [("mbb", 240_000), ("nfl", 360_000), ("cfb", 360_000)])
+@pytest.mark.parametrize("winner", ["home", "away"])
+def test_pipeline_100_0_for_the_whole_game(sport, total, winner):
+    # Fourteen 7s and a 2, all in the opening second, because football scores must be possible ones
+    scores = [(7 * n, 0) for n in range(1, 15)] + [(100, 0)]
+    final = (100, 0)
+    if winner == "away":
+        scores, final = [score[::-1] for score in scores], final[::-1]
+    game = play_made_up_game(sport, {0: scores}, final)
+    assert (game.winner, game.final_margin, game.control_total) == (winner, 100, total)
+    assert game.avg_lead == game.avg_gap == 100
+
+
+@pytest.mark.parametrize("sport", ["mbb", "nfl", "cfb"])
+def test_pipeline_each_team_leads_for_half(sport):
+    # Away leads by 3 for the first half, home leads by 3 for the second
+    half = (GAME if sport == "mbb" else 3600) // 2
+    game = play_made_up_game(sport, {0: [(0, 3)], half: [(3, 3), (6, 3)]}, (6, 3))
+    assert (game.winner, game.control_total, game.avg_lead, game.avg_gap) == ("home", 0, 0, 3)
 
 
 # ---------------------------------------------------------------- the clock

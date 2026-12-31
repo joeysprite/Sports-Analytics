@@ -1,16 +1,16 @@
-game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
-401752758,2025-11-01,Texas,Vanderbilt,34-31,3,57714,16.0317,False,False,SEC,SEC,TEX,VAN,251,238,home,3600,56,False,Week 10,129.0000,688.0000,559.0000
-401757298,2025-11-08,Kennesaw State,New Mexico State,24-21,3,50640,14.0667,False,False,Conference USA,Conference USA,KENN,NMSU,338,166,away,3600,46,False,Week 11,163.0000,688.0000,525.0000
-401752695,2025-09-06,Vanderbilt,Virginia Tech,44-20,24,-3023,-0.8397,False,False,SEC,ACC,VAN,VT,238,259,away,3600,59,False,Week 2,689.0000,199.5000,-489.5000
-401761644,2025-11-06,Georgia Southern,App State,25-23,2,38415,10.6708,False,False,Sun Belt,Sun Belt,GASO,APP,290,2026,away,3600,50,False,Week 11,261.0000,743.5000,482.5000
-401831583,2026-01-02,SMU,Arizona,24-19,5,57863,16.0731,False,True,ACC,Big 12,SMU,ARIZ,2567,12,neutral,3600,61,False,Trust & Will Holiday Bowl,128.0000,609.0000,481.0000
-401778321,2025-12-27,North Texas,San Diego State,49-47,2,35925,9.9792,False,True,American Athletic,Mountain West,UNT,SDSU,249,21,neutral,3600,49,False,Isleta New Mexico Bowl,283.0000,743.5000,460.5000
-401838053,2025-12-18,Arkansas State,Missouri State,34-28,6,50545,14.0403,False,True,Sun Belt,Conference USA,ARST,MOST,2032,2623,neutral,3600,76,False,Xbox Bowl,165.0000,585.5000,420.5000
-401761622,2025-10-09,Southern Miss,Georgia Southern,38-35,3,35521,9.8669,False,False,Sun Belt,Sun Belt,USM,GASO,2572,290,away,3600,69,False,Week 7,289.0000,688.0000,399.0000
-401761648,2025-11-08,Louisiana,Texas State,42-39,3,34601,9.6114,False,False,Sun Belt,Sun Belt,UL,TXST,309,326,home,3600,55,False,Week 11,294.0000,688.0000,394.0000
-401762492,2025-10-24,North Texas,Charlotte,54-20,34,18311,5.0864,False,False,American Athletic,American Athletic,UNT,CLT,249,2429,away,3600,51,False,Week 9,466.0000,84.0000,-382.0000
-401757261,2025-09-20,Kennesaw State,Arkansas State,28-21,7,49546,13.7628,False,False,Conference USA,Sun Belt,KENN,ARST,338,2032,home,3600,77,False,Week 4,173.0000,539.0000,366.0000
-401754572,2025-10-25,Miami,Stanford,42-7,35,21238,5.8994,False,False,ACC,ACC,MIA,STAN,2390,24,home,3600,74,False,Week 9,434.0000,70.0000,-364.0000
-401756954,2025-11-22,Arizona,Baylor,41-17,24,10768,2.9911,False,False,Big 12,Big 12,ARIZ,BAY,12,239,home,3600,86,False,Week 13,550.0000,199.5000,-350.5000
-401762472,2025-09-27,Memphis,Florida Atlantic,55-26,29,17869,4.9636,False,False,American Athletic,American Athletic,MEM,FAU,235,2226,away,3600,51,False,Week 5,475.0000,125.0000,-350.0000
-401757267,2025-09-20,UL Monroe,UTEP,31-25,6,41316,11.4767,False,False,Sun Belt,Conference USA,ULM,UTEP,2433,2638,away,3600,66,False,Week 4,237.0000,585.5000,348.5000
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,avg_gap,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401752758,2025-11-01,Texas,Vanderbilt,34-31,3,57714,16.0317,16.0317,False,False,SEC,SEC,TEX,VAN,251,238,home,3600,56,False,Week 10,129.0000,688.0000,559.0000
+401757298,2025-11-08,Kennesaw State,New Mexico State,24-21,3,50640,14.0667,14.0667,False,False,Conference USA,Conference USA,KENN,NMSU,338,166,away,3600,46,False,Week 11,163.0000,688.0000,525.0000
+401752695,2025-09-06,Vanderbilt,Virginia Tech,44-20,24,-3023,-0.8397,6.6964,False,False,SEC,ACC,VAN,VT,238,259,away,3600,59,False,Week 2,689.0000,199.5000,-489.5000
+401761644,2025-11-06,Georgia Southern,App State,25-23,2,38415,10.6708,10.6708,False,False,Sun Belt,Sun Belt,GASO,APP,290,2026,away,3600,50,False,Week 11,261.0000,743.5000,482.5000
+401831583,2026-01-02,SMU,Arizona,24-19,5,57863,16.0731,16.0731,False,True,ACC,Big 12,SMU,ARIZ,2567,12,neutral,3600,61,False,Trust & Will Holiday Bowl,128.0000,609.0000,481.0000
+401778321,2025-12-27,North Texas,San Diego State,49-47,2,35925,9.9792,9.9792,False,True,American Athletic,Mountain West,UNT,SDSU,249,21,neutral,3600,49,False,Isleta New Mexico Bowl,283.0000,743.5000,460.5000
+401838053,2025-12-18,Arkansas State,Missouri State,34-28,6,50545,14.0403,14.0403,False,True,Sun Belt,Conference USA,ARST,MOST,2032,2623,neutral,3600,76,False,Xbox Bowl,165.0000,585.5000,420.5000
+401761622,2025-10-09,Southern Miss,Georgia Southern,38-35,3,35521,9.8669,10.7264,False,False,Sun Belt,Sun Belt,USM,GASO,2572,290,away,3600,69,False,Week 7,289.0000,688.0000,399.0000
+401761648,2025-11-08,Louisiana,Texas State,42-39,3,34601,9.6114,10.0164,False,False,Sun Belt,Sun Belt,UL,TXST,309,326,home,3600,55,False,Week 11,294.0000,688.0000,394.0000
+401762492,2025-10-24,North Texas,Charlotte,54-20,34,18311,5.0864,7.7853,False,False,American Athletic,American Athletic,UNT,CLT,249,2429,away,3600,51,False,Week 9,466.0000,84.0000,-382.0000
+401757261,2025-09-20,Kennesaw State,Arkansas State,28-21,7,49546,13.7628,13.7628,False,False,Conference USA,Sun Belt,KENN,ARST,338,2032,home,3600,77,False,Week 4,173.0000,539.0000,366.0000
+401754572,2025-10-25,Miami,Stanford,42-7,35,21238,5.8994,10.1772,False,False,ACC,ACC,MIA,STAN,2390,24,home,3600,74,False,Week 9,434.0000,70.0000,-364.0000
+401756954,2025-11-22,Arizona,Baylor,41-17,24,10768,2.9911,5.8761,False,False,Big 12,Big 12,ARIZ,BAY,12,239,home,3600,86,False,Week 13,550.0000,199.5000,-350.5000
+401762472,2025-09-27,Memphis,Florida Atlantic,55-26,29,17869,4.9636,6.0936,False,False,American Athletic,American Athletic,MEM,FAU,235,2226,away,3600,51,False,Week 5,475.0000,125.0000,-350.0000
+401757267,2025-09-20,UL Monroe,UTEP,31-25,6,41316,11.4767,11.4767,False,False,Sun Belt,Conference USA,ULM,UTEP,2433,2638,away,3600,66,False,Week 4,237.0000,585.5000,348.5000

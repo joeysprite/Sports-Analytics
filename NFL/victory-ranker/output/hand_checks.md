@@ -1,6 +1,6 @@
 # Hand checks
 
-Three real games, recomputed from the raw play-by-play by `hand_check.py`, which shares no code with the metric. Each table lists every score change, winner's score first.
+Four real games, recomputed from the raw play-by-play by `hand_check.py`, which shares no code with the metric. Each table lists every score change, winner's score first.
 
 The clock on a play is when it started, so a score counts from the clock on the next row.
 
@@ -15,6 +15,8 @@ Chosen because: lowest average lead of the season.
 | `lead_metric.py` | -38,116 |
 
 avg_lead = -38,116 / 3,600 seconds = **-10.5878**
+
+avg_gap = 38,116 / 3,600 seconds = **10.5878** (the same sum, counting every margin as positive)
 
 | Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
 |---|---|---|---|---|---|---|
@@ -40,6 +42,8 @@ Chosen because: biggest gap between average lead and final margin.
 
 avg_lead = 28,982 / 3,600 seconds = **8.0506**
 
+avg_gap = 28,982 / 3,600 seconds = **8.0506** (the same sum, counting every margin as positive)
+
 | Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
 |---|---|---|---|---|---|---|
 | Q1 15:00 | 0 | 0-0 | +0 | 865 | +0 | +0 |
@@ -61,6 +65,8 @@ Chosen because: overtime that ended before its clock ran out.
 
 avg_lead = -23,221 / 4,083 seconds = **-5.6872**
 
+avg_gap = 23,221 / 4,083 seconds = **5.6872** (the same sum, counting every margin as positive)
+
 | Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
 |---|---|---|---|---|---|---|
 | Q1 15:00 | 0 | 0-0 | +0 | 409 | +0 | +0 |
@@ -74,3 +80,29 @@ avg_lead = -23,221 / 4,083 seconds = **-5.6872**
 | Q4 08:37 | 3083 | 17-20 | -3 | 517 | -1,551 | -23,221 |
 | OT 10:00 | 3600 | 20-20 | +0 | 483 | +0 | -23,221 |
 | OT 01:57 | 4083 | 23-20 | +3 | 0 | +0 | -23,221 |
+
+## San Francisco 49ers 16-15 Arizona Cardinals, 2025-09-21
+
+Chosen because: hardest-fought win of the season.
+
+| Method | control_total |
+|---|---|
+| Second by second | 1,312 |
+| Score change by score change (table below) | 1,312 |
+| `lead_metric.py` | 1,312 |
+
+avg_lead = 1,312 / 3,600 seconds = **0.3644**
+
+avg_gap = 3,670 / 3,600 seconds = **1.0194** (the same sum, counting every margin as positive)
+
+| Clock | Elapsed (s) | Score | Margin | Seconds held | Margin x seconds | Running total |
+|---|---|---|---|---|---|---|
+| Q1 15:00 | 0 | 0-0 | +0 | 1275 | +0 | +0 |
+| Q2 08:45 | 1275 | 0-3 | -3 | 263 | -789 | -789 |
+| Q2 04:22 | 1538 | 3-3 | +0 | 245 | +0 | -789 |
+| Q2 00:17 | 1783 | 6-3 | +3 | 520 | +1,560 | +771 |
+| Q3 06:37 | 2303 | 6-6 | +0 | 647 | +0 | +771 |
+| Q4 10:50 | 2950 | 13-6 | +7 | 133 | +931 | +1,702 |
+| Q4 08:37 | 3083 | 13-13 | +0 | 322 | +0 | +1,702 |
+| Q4 03:15 | 3405 | 13-15 | -2 | 195 | -390 | +1,312 |
+| Q4 00:00 | 3600 | 16-15 | +1 | 0 | +0 | +1,312 |

@@ -1,0 +1,26 @@
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,avg_gap,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401851201,2026-03-07,NJIT,Maine,60-58,2,2182,0.9092,1.5042,False,False,America East,America East,NJIT,ME,2885,311,home,2400,35,False,America East Playoffs - Quarterfinal,4439.0000,5213.0000,774.0000
+401829350,2025-12-06,Southeast Missouri State,Chattanooga,74-70,4,-1459,-0.6079,1.5379,False,False,Ohio Valley,SoCon,SEMO,UTC,2546,236,away,2400,32,False,,4864.0000,4544.0000,-320.0000
+401812603,2025-11-16,Harvard,Marist,56-54,2,1398,0.5825,1.5450,False,False,Ivy League,MAAC,HARV,MRST,108,2368,away,2400,33,False,,4547.0000,5213.0000,666.0000
+401826088,2025-11-18,UC Davis,Nevada,75-71,4,-139,-0.0579,1.6787,False,False,Big West,Mountain West,UCD,NEV,302,2440,away,2400,33,False,,4733.0000,4544.0000,-189.0000
+401831225,2025-11-29,Lehigh,Texas State,78-74,4,-1568,-0.5807,1.7178,True,True,Patriot League,Sun Belt,LEH,TXST,2329,326,neutral,2700,38,False,Resorts World Classic - Consolation,4858.0000,4544.0000,-314.0000
+401825412,2026-01-02,Nebraska,Michigan State,58-56,2,2098,0.8742,1.7242,False,False,Big Ten,Big Ten,NEB,MSU,158,127,home,2400,38,False,,4452.0000,5213.0000,761.0000
+401808196,2026-01-24,Missouri,Oklahoma,88-87,1,-658,-0.2437,1.7593,True,False,SEC,SEC,MIZ,OU,142,201,home,2700,53,False,,4782.0000,5488.5000,706.5000
+401828918,2025-11-12,Nevada,Southern Illinois,86-81,5,-2191,-0.8115,1.8033,True,False,Mountain West,Missouri Valley,NEV,SIU,2440,79,home,2700,33,False,,4912.0000,4195.5000,-716.5000
+401823414,2025-12-22,Wright State,Eastern Michigan,70-64,6,1459,0.6079,1.8113,False,False,Horizon League,MAC,WRST,EMU,2750,2199,home,2400,33,False,,4540.5000,3875.0000,-665.5000
+401804914,2026-02-05,Jacksonville State,Western Kentucky,71-66,5,1312,0.5467,1.8283,False,False,Conference USA,Conference USA,JXST,WKU,55,98,away,2400,37,False,,4552.0000,4195.5000,-356.5000
+401812665,2025-11-24,Siena,Holy Cross,73-69,4,2560,1.0667,1.8392,False,False,MAAC,Patriot League,SIE,HC,2561,107,away,2400,33,False,,4394.0000,4544.0000,150.0000
+401829402,2025-11-20,Cornell,Colgate,95-94,1,-477,-0.1590,1.8470,True,False,Ivy League,Patriot League,COR,COLG,172,2142,home,3000,35,False,,4759.0000,5488.5000,729.5000
+401828241,2026-02-22,North Texas,Florida Atlantic,73-72,1,1226,0.5108,1.8508,False,False,American,American,UNT,FAU,249,2226,home,2400,32,False,,4566.0000,5488.5000,922.5000
+401827207,2026-02-19,Alabama A&M,Florida A&M,63-61,2,2913,1.2138,1.8713,False,False,SWAC,SWAC,AAMU,FAMU,2010,50,away,2400,50,False,,4349.0000,5213.0000,864.0000
+401817259,2025-12-13,Kansas,NC State,77-76,1,1404,0.5200,1.8726,True,False,Big 12,ACC,KU,NCSU,2305,152,away,2700,35,False,,4563.0000,5488.5000,925.5000
+401830266,2026-01-10,Evansville,Indiana State,72-69,3,872,0.3633,1.8750,False,False,Missouri Valley,Missouri Valley,EVAN,INST,339,282,away,2400,33,False,,4612.5000,4896.5000,284.0000
+401808676,2026-02-18,Troy,UL Monroe,77-76,1,460,0.1917,1.8758,False,False,Sun Belt,Sun Belt,TROY,ULM,2653,2433,away,2400,33,False,,4659.0000,5488.5000,829.5000
+401828161,2026-01-04,North Texas,Tulsa,72-67,5,-747,-0.3113,1.8913,False,False,American,American,UNT,TLSA,249,202,home,2400,34,False,,4796.0000,4195.5000,-600.5000
+401824311,2026-01-22,Iona,Merrimack,61-60,1,1484,0.6183,1.9000,False,False,MAAC,MAAC,IONA,MRMK,314,2771,home,2400,35,False,,4537.0000,5488.5000,951.5000
+401830265,2026-01-10,UIC,Illinois State,63-59,4,2813,1.0419,1.9011,True,False,Missouri Valley,Missouri Valley,UIC,ILST,82,2287,away,2700,30,False,,4399.0000,4544.0000,145.0000
+401822327,2025-12-14,Campbell,Ball State,69-64,5,-1418,-0.5908,1.9017,False,False,CAA,MAC,CAM,BALL,2097,2050,home,2400,57,False,,4860.0000,4195.5000,-664.5000
+401823474,2025-11-03,Auburn,Bethune-Cookman,95-90,5,2936,1.0874,1.9022,True,False,SEC,SWAC,AUB,BCU,2,2065,home,2700,35,False,,4386.0000,4195.5000,-190.5000
+401822937,2026-02-09,St. John's,Xavier,87-82,5,981,0.3633,1.9041,True,False,Big East,Big East,SJU,XAV,2599,2752,home,2700,30,False,,4612.5000,4195.5000,-417.0000
+401825571,2025-11-14,Northwestern,DePaul,81-79,2,2085,0.8688,1.9046,False,False,Big Ten,Big East,NU,DEP,77,305,away,2400,29,False,,4455.0000,5213.0000,758.0000
+401812316,2026-01-04,Saint Francis,Fairleigh Dickinson,85-82,3,-641,-0.2671,1.9221,False,False,NEC,NEC,SFPA,FDU,2598,161,home,2400,38,False,,4787.0000,4896.5000,109.5000

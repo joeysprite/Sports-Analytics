@@ -1,6 +1,6 @@
 # Sports Analytics
 
-Notebooks that look for the story behind the standings. This page covers the NHL and NFL notebooks. Team and conference logo tables are also ready for the NBA, MLB, and college football and basketball.
+Notebooks that look for the story behind the standings. The analysis covers the NHL, NFL, and college football and basketball. Team and conference logo tables are also ready for the NBA and MLB.
 
 ## Notebooks
 
@@ -12,9 +12,10 @@ Notebooks that look for the story behind the standings. This page covers the NHL
 | [NFL/penalties on the offense.ipynb](NFL/penalties%20on%20the%20offense.ipynb) | How much does a penalty on the offense hurt its chance of scoring? |
 | [NFL/penalties on the defense.ipynb](NFL/penalties%20on%20the%20defense.ipynb) | How much does a penalty on the defense help the offense score? |
 | [NFL/best and worst drive events.ipynb](NFL/best%20and%20worst%20drive%20events.ipynb) | What are the best and worst things that can happen to a drive? |
+| Victory ranker: [college basketball](College%20Basketball/victory-ranker/README.md), [NFL](NFL/victory-ranker/README.md), [college football](College%20Football/victory-ranker/README.md) | Which wins were the most dominant, the hardest fought, or the hardest to explain, based on the lead throughout the game? |
 | [scrape logos.ipynb](scrape%20logos.ipynb) | Setup: downloads the logos used in the charts and builds the team tables |
 
-The notebooks are saved here without their charts, because the charts show trademarked team logos. Run them to see the results.
+The NHL notebooks and the four NFL drive notebooks are saved here without their charts, because the charts show trademarked team logos. Run them to see the results. The victory rankers include their charts, findings and setup steps in their own folders.
 
 ## What the Pythagorean notebook found
 
@@ -53,6 +54,7 @@ These are frequencies, not proof of cause. They don't adjust for field position,
 
 - **Goals and expected goals:** [MoneyPuck.com](https://moneypuck.com), free for non-commercial use with credit. The data isn't included in this repo.
 - **NFL play-by-play:** [nflverse](https://github.com/nflverse/nflverse-data), licensed CC BY 4.0. The data isn't included in this repo.
+- **College play-by-play:** ESPN data from [sportsdataverse](https://github.com/sportsdataverse/sportsdataverse-data), licensed CC BY 4.0. The raw files aren't included in this repo.
 - **Shootout winners:** the NHL's public schedule, saved in `NHL/admin/shootout_winners.csv`.
 - **Team details and logos:** ESPN's public endpoints, plus Wikipedia for the NHL conference logos. Logos are trademarks of their teams, schools and leagues, and aren't included in this repo.
 

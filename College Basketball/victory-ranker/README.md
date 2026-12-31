@@ -9,6 +9,7 @@ Scores every win in a season by how thoroughly the winner controlled the game, n
 - **margin(t)** is the winner's score minus the loser's score after *t* seconds of game time. The winner is the team that won the final result.
 - **control_total** adds up margin × seconds, from start to finish, in point-seconds. The margin only changes when someone scores, so this is exact.
 - **avg_lead** is control_total divided by the seconds played, overtime included. This is the main ranking.
+- **avg_gap** is the same average, ignoring who is ahead. It is never negative, and a game that stays close scores near 0. The lowest values are the **hardest-fought** games.
 
 Negative values are valid: the winner mostly trailed. For example, a team that trails by 10 for 39 minutes and then leads by 1 for the last minute has a control_total of -23,340 and an avg_lead of -9.725.
 
@@ -16,8 +17,23 @@ Negative values are valid: the winner mostly trailed. For example, a team that t
 
 - **Most dominant win:** UConn 110-47 UMass Lowell, an average lead of 42.5.
 - **Win with the lowest average lead:** Duquesne 79-77 Richmond, at -14.6. Duquesne trailed by as many as 30 and never led until the final buzzer.
+- **Hardest-fought win:** NJIT 60-58 Maine, an average gap of 1.5 points. The gap was never more than 5.
 - **About 1 in 6 winners** (16%) trailed on average.
 - Average lead and final margin usually agree (correlation 0.80). The exceptions are the interesting part.
+
+## Checked against known answers
+
+The tests score made-up games whose answers can be worked out by hand. The two marked * also run through each sport's clock conversion and quality checks, not just the formula.
+
+| Made-up game | avg_lead | avg_gap |
+|---|---|---|
+| 100-0 from the opening second to the end * | 100 | 100 |
+| Trails by 3 for a half, then leads by 3 for a half * | 0 | 3 |
+| Leads by 20 throughout | 20 | 20 |
+| Lead grows steadily from 1 to 100 | 50.5 | 50.5 |
+| Trails by 10 for 39 minutes, then leads by 1 | -9.725 | 9.775 |
+
+`hand_check.py` does the same for four real games per sport, using separate code.
 
 ## Data
 
@@ -68,7 +84,7 @@ Tested with Python 3.10.
 pip install -r requirements.txt
 python ranker.py mbb      # downloads the data, then writes the tables and charts to output/
 python ranker.py nfl      # the same for the NFL, in NFL/victory-ranker/ (or cfb for college football)
-python hand_check.py mbb  # recomputes three games independently (or nfl, or cfb)
+python hand_check.py mbb  # recomputes four games independently (or nfl, or cfb)
 pytest
 ```
 
@@ -82,7 +98,7 @@ Or open `victory_ranker.ipynb` and run it from top to bottom.
 | `download.py` | Downloads each raw file once |
 | `ranker.py` | Scores the season and saves the tables |
 | `charts.py` | Draws the charts |
-| `hand_check.py` | Recomputes three games per sport without using the code above |
+| `hand_check.py` | Recomputes four games per sport without using the code above |
 | `conferences_2025_26.csv` | Basketball conference names for that season |
 
 `output/scatter_logos.png` uses team logos, which are trademarked, so it stays out of the repo. It needs the logos saved by `scrape logos.ipynb`.
