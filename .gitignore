@@ -4,3 +4,6 @@
 
 .ipynb_checkpoints/
 __pycache__/
+
+# MoneyPuck's data: download your own copy from https://moneypuck.com/data.htm
+NHL/data/
