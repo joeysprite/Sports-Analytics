@@ -6,8 +6,10 @@ Scores every NFL win of the 2025 season by how thoroughly the winner controlled 
 
 ## Findings
 
+**[See the rankings](output/rankings.md):** the most dominant wins, the hardest-fought wins, and "How did they win that?"
+
 - **Most dominant win:** Seattle 44-13 New Orleans, an average lead of 26.0. Seattle has three of the top five.
-- **Win with the lowest average lead:** Tennessee 22-21 Arizona, at -10.6. Tennessee trailed by as many as 18 and never led until the last play.
+- **How did they win that?** Tennessee 22-21 Arizona, with the lowest average lead of any winner, -10.6. Tennessee trailed by as many as 18 and never led until the last play.
 - **Hardest-fought win:** San Francisco 16-15 Arizona, an average gap of 1.0 points.
 - **About 1 in 5 winners** (19%) trailed on average.
 - The correlation between average lead and final margin is 0.78.

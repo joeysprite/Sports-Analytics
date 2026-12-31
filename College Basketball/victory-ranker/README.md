@@ -15,8 +15,10 @@ Negative values are valid: the winner mostly trailed. For example, a team that t
 
 ## Findings
 
+**[See the rankings](output/rankings.md):** the most dominant wins, the hardest-fought wins, and "How did they win that?"
+
 - **Most dominant win:** UConn 110-47 UMass Lowell, an average lead of 42.5.
-- **Win with the lowest average lead:** Duquesne 79-77 Richmond, at -14.6. Duquesne trailed by as many as 30 and never led until the final buzzer.
+- **How did they win that?** Duquesne 79-77 Richmond, with the lowest average lead of any winner, -14.6. Duquesne trailed by as many as 30 and never led until the final buzzer.
 - **Hardest-fought win:** NJIT 60-58 Maine, an average gap of 1.5 points. The gap was never more than 5.
 - **About 1 in 6 winners** (16%) trailed on average.
 - Average lead and final margin usually agree (correlation 0.80). The exceptions are the interesting part.

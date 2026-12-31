@@ -124,6 +124,30 @@ def score_timelines(steps_by_game):
     return table.astype({"elapsed": "int32", "winner_score": "int16", "loser_score": "int16"})
 
 
+def rankings_page(season, lists, top=10):
+    """The three rankings on one page, as Markdown."""
+    sections = [
+        ("Most dominant wins", "dominant", "avg_lead",
+         "The winner's lead, averaged over the game. Highest first."),
+        ("Hardest-fought wins", "hardest_fought", "avg_gap",
+         "How far apart the teams were on average, no matter who was ahead. Lowest first."),
+        ("How did they win that?", "how_did_they_win", "avg_lead",
+         "The winner's average lead again, but lowest first: these teams spent most of the game behind and still won. "
+         "It measures how far behind they were, not their odds of winning."),
+    ]
+    lines = ["# Rankings", "", f"{len(season['games']):,} {season['sport']['title']}. The top {top} of each list. "
+             "The top 25 are in the CSV files next to this page.", ""]
+    for title, name, column, meaning in sections:
+        label, sign = ("Average lead", "+") if column == "avg_lead" else ("Average gap", "")
+        lines += [f"## {title}", "", meaning, "", f"| | Win | Date | {label} | Game number |", "|---|---|---|---|---|"]
+        for place, game in enumerate(lists[name].head(top).itertuples(), 1):
+            overtime = " (OT)" if game.overtime else ""
+            lines.append(f"| {place} | {game.winner} {game.final_score} {game.loser}{overtime} | {game.date} "
+                         f"| {getattr(game, column):{sign}.1f} | {game.game_id} |")
+        lines += ["", f"![Number 1: {title}](scores_{name}.png)", ""]
+    return "\n".join([*lines, f"{season['sport']['credit']}.", ""])
+
+
 def save_tables(season, extra=None):
     """Save every table as a CSV. `extra` is a dict of more tables to save, by name."""
     output = season["sport"]["output"]
@@ -138,6 +162,7 @@ def save_tables(season, extra=None):
     for name, table in tables.items():
         table.to_csv(output / f"{name}.csv", index=False, float_format="%.4f", encoding="utf-8")
     score_timelines(season["steps"]).to_parquet(output / "score_timelines.parquet", index=False)
+    (output / "rankings.md").write_text(rankings_page(season, lists), encoding="utf-8")
     return lists
 
 

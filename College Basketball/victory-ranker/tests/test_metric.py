@@ -190,6 +190,14 @@ def test_report_clock(settings, elapsed, expected):
     assert game_report.clock(elapsed, settings) == expected
 
 
+def test_the_three_rankings():
+    # avg_lead and avg_gap for four wins: a blowout, a close game, a comeback and an ordinary win
+    games = ranker.pd.DataFrame({"game_id": [1, 2, 3, 4], "avg_lead": [30, 0.5, -12, 8], "avg_gap": [30, 1, 13, 8],
+                                 "rank_difference": [0, 0, 0, 0]}).sort_values("avg_lead", ascending=False)
+    lists = ranker.rankings(games)
+    assert [lists[name]["game_id"].iloc[0] for name in ("dominant", "hardest_fought", "how_did_they_win")] == [1, 2, 3]
+
+
 def test_timelines_keep_only_score_changes():
     table = ranker.score_timelines({7: [(0, 0, 0), (30, 2, 0), (60, 2, 0), (90, 2, 3)]})
     assert table.to_numpy().tolist() == [["7", 0, 0, 0], ["7", 30, 2, 0], ["7", 90, 2, 3]]

@@ -6,8 +6,10 @@ Scores wins between FBS teams in the 2025 season by how thoroughly the winner co
 
 ## Findings
 
+**[See the rankings](output/rankings.md):** the most dominant wins, the hardest-fought wins, and "How did they win that?"
+
 - **Most dominant win:** Notre Dame 70-7 Syracuse, an average lead of 46.9. Notre Dame led 35-0 after one quarter.
-- **Win with the lowest average lead:** Troy 48-41 Texas State in overtime, at -10.9. Troy trailed by as many as 21 and never led in regulation.
+- **How did they win that?** Troy 48-41 Texas State in overtime, with the lowest average lead of any winner, -10.9. Troy trailed by as many as 21 and never led in regulation.
 - **Hardest-fought win:** San Diego State 6-3 Northern Illinois, an average gap of 0.4 points. It was tied for all but about seven minutes.
 - **About 1 in 6 winners** (16%) trailed on average.
 - The correlation between average lead and final margin is 0.84.
