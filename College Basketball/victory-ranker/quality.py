@@ -2,7 +2,13 @@
 
 A game's rows are its plays in order. Each is
 (elapsed seconds, home score, away score, points scored since the row before, period).
+
+check_game uses every play. check_scoring_plays uses only the scoring plays, for a
+source whose other plays have unreliable clocks and scores.
 """
+import pandas as pd
+
+POINTS = {1, 2, 3, 6, 7, 8}  # what one football score can be worth, with its extra point or conversion
 
 
 def _leads_to(score, play):
@@ -78,3 +84,63 @@ def check_game(rows, final, periods, seconds_played, max_gap):
     if longest_gap([row[0] for row in rows], seconds_played) > max_gap:
         reasons.append("gap with no plays")
     return steps, repairs, reasons
+
+
+def time_doubt(rows, seconds_played):
+    """Most seconds that any score's time could be off.
+
+    rows are (elapsed, home, away, scoring, period). A score is in doubt if the clock
+    didn't move from the play before (it may have happened any time until the clock next
+    moves), or if the next play has an earlier time.
+    """
+    times = [row[0] for row in rows]
+    worst = 0
+    for i, row in enumerate(rows):
+        if not row[3]:
+            continue
+        if i and times[i - 1] == times[i] and times[i] < seconds_played:
+            worst = max(worst, min([t for t in times if t > times[i]] + [seconds_played]) - times[i])
+        if i + 1 < len(rows):
+            worst = max(worst, times[i] - times[i + 1])
+    return worst
+
+
+def check_scoring_plays(rows, final, overtime, overtime_score, periods, seconds_played, max_doubt):
+    """Check a game using only its scoring plays. Returns (steps, repairs, reasons to exclude).
+
+    Each score must follow from the one before, so a missing or wrong score is caught.
+    rows are regulation only. An overtime game must be tied after regulation, and its last
+    overtime score must be the final score.
+    """
+    if not rows:
+        return None, [], ["no play-by-play"]
+    steps = [(0, 0, 0)] + [row[:3] for row in rows if row[3]]
+    reasons = []
+    for (_, h1, a1), (_, h2, a2) in zip(steps, steps[1:]):
+        gained = sorted((h2 - h1, a2 - a1))
+        if gained[0] != 0 or gained[1] not in POINTS:
+            reasons.append("scores don't add up")
+            break
+    if any(later[0] < earlier[0] for earlier, later in zip(steps, steps[1:])):
+        reasons.append("time runs backward")
+    last = steps[-1][1:]
+    if overtime and last[0] != last[1]:
+        reasons.append("not tied after regulation")
+    if tuple(overtime_score or last if overtime else last) != tuple(final):
+        reasons.append("final score mismatch")
+    if not {1, 2, 3, 4} <= periods:
+        reasons.append("periods missing or extra")
+    if time_doubt(rows, seconds_played) > max_doubt:
+        reasons.append("score time in doubt")
+    return steps, [], reasons
+
+
+def conference_table(season, is_major):
+    """Share of each conference's games excluded. A game counts once for each team in it."""
+    games, excluded = season["games"], season["excluded"]
+    kept = pd.concat([games["winner_conference"], games["loser_conference"]]).value_counts()
+    lost = pd.concat([excluded["home_conference"], excluded["away_conference"]]).value_counts()
+    table = pd.DataFrame({"kept": kept, "excluded": lost}).fillna(0).astype(int)
+    table["excluded_pct"] = 100 * table["excluded"] / (table["kept"] + table["excluded"])
+    table.insert(0, "group", ["Major" if is_major(name) else "Other" for name in table.index])
+    return table.rename_axis("conference").sort_values("excluded_pct", ascending=False).reset_index()

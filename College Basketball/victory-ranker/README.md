@@ -1,6 +1,6 @@
 # Victory ranker
 
-Scores every win in a season by how thoroughly the winner controlled the game, not just by the final margin. This is men's college basketball, 2025-26. The [NFL version](../../NFL/victory-ranker/README.md) uses the same code.
+Scores every win in a season by how thoroughly the winner controlled the game, not just by the final margin. This is men's college basketball, 2025-26. The [NFL](../../NFL/victory-ranker/README.md) and [college football](../../College%20Football/victory-ranker/README.md) versions use the same code.
 
 ![Final margin against average lead](output/scatter_abbreviations.png)
 
@@ -67,8 +67,8 @@ Tested with Python 3.10.
 ```
 pip install -r requirements.txt
 python ranker.py mbb      # downloads the data, then writes the tables and charts to output/
-python ranker.py nfl      # the same for the NFL, in NFL/victory-ranker/
-python hand_check.py mbb  # recomputes three games independently (or nfl)
+python ranker.py nfl      # the same for the NFL, in NFL/victory-ranker/ (or cfb for college football)
+python hand_check.py mbb  # recomputes three games independently (or nfl, or cfb)
 pytest
 ```
 

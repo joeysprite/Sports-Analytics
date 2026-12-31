@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from lead_metric import score_control  # noqa: E402
 import ranker  # noqa: E402, F401  (makes the NFL folder importable)
+import cfb_loader  # noqa: E402
 import nfl_loader  # noqa: E402
 import quality  # noqa: E402
 from mbb_loader import SPORT, elapsed_seconds, game_length  # noqa: E402
@@ -189,3 +190,60 @@ def test_nfl_overtime_counts_only_the_seconds_played():
 def test_nfl_rejects_a_score_on_the_last_row():
     with pytest.raises(ValueError):
         nfl_loader.game_rows([(1, 900, 0, 0, "REG"), (4, 0, 3, 0, "REG")])
+
+
+# ---------------------------------------------------------------- college football
+
+def cfb_check(plays, final):
+    rows, overtime_score, quarters = cfb_loader.split_overtime(plays)
+    return cfb_loader.check({"rows": rows, "home_score": final[0], "away_score": final[1], "quarters": quarters,
+                             "overtime": max(quarters) > 4, "overtime_score": overtime_score})
+
+
+CFB_GAME = [
+    (1, "15:00", 0, 0, False), (1, "10:00", 7, 0, True), (1, "10:00", 7, 0, False), (2, "15:00", 7, 0, False),
+    (2, "5:00", 7, 0, False), (2, "4:00", 7, 3, True), (3, "15:00", 7, 3, False), (3, "8:00", 7, 3, False),
+    (4, "15:00", 7, 3, False), (4, "2:00", 7, 3, False), (4, "0:00", 7, 3, False),
+]
+
+
+def test_cfb_clean_game():
+    steps, _, reasons = cfb_check(CFB_GAME, (7, 3))
+    assert reasons == [] and steps == [(0, 0, 0), (300, 7, 0), (1560, 7, 3)]
+
+
+def test_cfb_ignores_old_score_on_a_timeout():
+    plays = CFB_GAME[:6] + [(2, "4:00", 7, 0, False)] + CFB_GAME[6:]
+    steps, _, reasons = cfb_check(plays, (7, 3))
+    assert reasons == [] and steps[-1] == (1560, 7, 3)
+
+
+@pytest.mark.parametrize("score, final, reason", [
+    ((7, 13), (7, 13), "scores don't add up"),   # 13 points at once: a score is missing
+    ((8, 3), (8, 3), "scores don't add up"),     # both teams score on one play
+    ((7, 3), (10, 3), "final score mismatch"),
+])
+def test_cfb_bad_scores_are_excluded(score, final, reason):
+    plays = CFB_GAME[:5] + [(2, "4:00", *score, True)] + CFB_GAME[6:]
+    assert reason in cfb_check(plays, final)[2]
+
+
+@pytest.mark.parametrize("next_clock, excluded", [("3:00", False), ("2:59", True)])
+def test_cfb_score_on_a_stuck_clock(next_clock, excluded):
+    # The clock reads 4:00 on the play before the score too, and next moves 60 or 61 seconds later
+    plays = CFB_GAME[:5] + [(2, "4:00", 7, 0, False), (2, "4:00", 7, 3, True), (2, next_clock, 7, 3, False)] + CFB_GAME[6:]
+    assert cfb_check(plays, (7, 3))[2] == (["score time in doubt"] if excluded else [])
+
+
+def test_cfb_overtime_uses_regulation_time_and_the_final_winner():
+    plays = CFB_GAME[:9] + [(4, "2:00", 7, 7, True)]
+    plays[5] = (2, "4:00", 7, 0, False)
+    plays += [(5, "0:00", 7, 14, True)]
+    steps, _, reasons = cfb_check(plays, (7, 14))
+    assert reasons == [] and steps[-1] == (3480, 7, 7)
+    result = score_control(*zip(*steps), 7, 14, 3600)
+    assert result.winner == "away" and result.control_total == -7 * (3480 - 300)
+
+
+def test_cfb_overtime_game_must_be_tied_after_regulation():
+    assert "not tied after regulation" in cfb_check(CFB_GAME + [(5, "0:00", 13, 3, True)], (13, 3))[2]

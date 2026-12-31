@@ -11,6 +11,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from download import cached
+from quality import conference_table
 
 SEASON = 2026  # sportsdataverse names a season by its ending year: 2026 = 2025-26
 HERE = Path(__file__).parent
@@ -152,11 +153,5 @@ def _games(schedule):
 
 def exclusions_by_conference(season):
     """Share of each conference's games excluded. A game counts once for each team in it."""
-    games, excluded = season["games"], season["excluded"]
-    kept = pd.concat([games["winner_conference"], games["loser_conference"]]).value_counts()
-    lost = pd.concat([excluded["home_conference"], excluded["away_conference"]]).value_counts()
-    table = pd.DataFrame({"kept": kept, "excluded": lost}).fillna(0).astype(int)
-    table["excluded_pct"] = 100 * table["excluded"] / (table["kept"] + table["excluded"])
     major = pd.read_csv(HERE / "conferences_2025_26.csv").set_index("conference")["major"]
-    table.insert(0, "group", ["Major" if major[name] else "Other" for name in table.index])
-    return table.rename_axis("conference").sort_values("excluded_pct", ascending=False).reset_index()
+    return conference_table(season, lambda name: major[name])

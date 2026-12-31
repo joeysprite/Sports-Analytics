@@ -1,0 +1,26 @@
+game_id,date,home,away,home_score,away_score,home_conference,away_conference,main_reason,all_reasons,longest_gap,avg_lead_if_kept
+401752749,2025-10-25,Mississippi State,Texas,38,45,SEC,SEC,score time in doubt,score time in doubt,57.0000,-4.0772
+401752797,2025-08-30,Maryland,Florida Atlantic,39,7,Big Ten,American Athletic,scores don't add up,scores don't add up,195.0000,
+401752800,2025-08-30,UCLA,Utah,10,43,Big Ten,Big 12,scores don't add up,scores don't add up,52.0000,
+401752920,2025-11-29,Rutgers,Penn State,36,40,Big Ten,Big Ten,score time in doubt,score time in doubt,92.0000,2.7867
+401752923,2025-11-29,Michigan State,Maryland,38,28,Big Ten,Big Ten,scores don't add up,scores don't add up,309.0000,
+401754616,2025-08-30,Virginia,Coastal Carolina,48,7,ACC,Sun Belt,score time in doubt,score time in doubt,371.0000,21.3981
+401756888,2025-09-12,Arizona,Kansas State,23,17,Big 12,Big 12,scores don't add up,scores don't add up,58.0000,
+401756953,2025-11-15,Texas Tech,UCF,48,9,Big 12,Big 12,scores don't add up,scores don't add up,82.0000,
+401756966,2025-11-29,Oklahoma State,Iowa State,13,20,Big 12,Big 12,time runs backward,time runs backward,475.0000,
+401757173,2025-11-01,UConn,UAB,38,19,FBS Independents,American Athletic,scores don't add up,scores don't add up,329.0000,
+401757292,2025-10-29,Middle Tennessee,Jacksonville State,21,24,Conference USA,Conference USA,score time in doubt,score time in doubt,54.0000,-1.8094
+401757301,2025-11-15,Florida International,Liberty,34,27,Conference USA,Conference USA,scores don't add up,scores don't add up; time runs backward; not tied after regulation; final score mismatch; score time in doubt,108.0000,
+401757310,2025-11-29,Delaware,UTEP,61,31,Conference USA,Conference USA,score time in doubt,score time in doubt,238.0000,9.9769
+401760376,2025-09-20,Miami (OH),UNLV,38,41,Mid-American,Mountain West,scores don't add up,scores don't add up,373.0000,
+401760379,2025-09-27,Boise State,App State,47,14,Mountain West,Sun Belt,scores don't add up,scores don't add up,170.0000,
+401760382,2025-10-03,San Diego State,Colorado State,45,24,Mountain West,Mountain West,scores don't add up,scores don't add up,46.0000,
+401761626,2025-10-11,Marshall,Old Dominion,48,24,Sun Belt,Sun Belt,scores don't add up,scores don't add up,59.0000,
+401761662,2025-11-29,Coastal Carolina,James Madison,10,59,Sun Belt,Sun Belt,score time in doubt,score time in doubt,276.0000,19.1864
+401761667,2025-11-29,Texas State,South Alabama,49,26,Sun Belt,Sun Belt,scores don't add up,scores don't add up,52.0000,
+401762831,2025-10-04,Buffalo,Eastern Michigan,31,30,Mid-American,Mid-American,scores don't add up,scores don't add up,112.0000,
+401762837,2025-10-11,Kent State,Massachusetts,42,6,Mid-American,Mid-American,scores don't add up,scores don't add up,50.0000,
+401769074,2026-01-09,Indiana,Oregon,56,22,Big Ten,Big Ten,scores don't add up,scores don't add up,56.0000,
+401777328,2025-12-06,Virginia,Duke,20,27,ACC,ACC,score time in doubt,score time in doubt,482.0000,5.3994
+401778314,2025-12-26,Minnesota,New Mexico,20,17,Big Ten,Mountain West,no play-by-play,no play-by-play,,
+401778334,2026-01-02,Mississippi State,Wake Forest,29,43,SEC,ACC,score time in doubt,score time in doubt,357.0000,8.3011

@@ -1,0 +1,26 @@
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401761627,2025-10-11,Troy,Texas State,48-41,7,-39392,-10.9422,True,False,Sun Belt,Sun Belt,TROY,TXST,2653,326,away,3600,525,False,Week 7,783.0000,539.0000,-244.0000
+401760391,2025-10-11,Wyoming,San José State,35-28,7,-36673,-10.1869,False,False,Mountain West,Mountain West,WYO,SJSU,2751,23,home,3600,381,False,Week 7,782.0000,539.0000,-243.0000
+401752772,2025-11-15,Texas A&M,South Carolina,31-30,1,-35269,-9.7969,False,False,SEC,SEC,TA&M,SC,245,2579,home,3600,53,False,Week 12,781.0000,769.0000,-12.0000
+401762835,2025-10-11,Bowling Green,Toledo,28-23,5,-32312,-8.9756,False,False,Mid-American,Mid-American,BGSU,TOL,189,2649,home,3600,280,False,Week 7,780.0000,609.0000,-171.0000
+401752857,2025-10-04,Washington,Maryland,24-20,4,-30740,-8.5389,False,False,Big Ten,Big Ten,WASH,MD,264,120,away,3600,77,False,Week 6,779.0000,630.5000,-148.5000
+401757258,2025-09-13,Middle Tennessee,Nevada,14-13,1,-28500,-7.9167,False,False,Conference USA,Mountain West,MTSU,NEV,2393,2440,away,3600,59,False,Week 3,778.0000,769.0000,-9.0000
+401761613,2025-09-20,Troy,Buffalo,21-17,4,-27398,-7.6106,False,False,Sun Belt,Mid-American,TROY,BUF,2653,2084,away,3600,59,False,Week 4,777.0000,630.5000,-146.5000
+401778312,2025-12-24,Hawai'i,California,35-31,4,-26488,-7.3578,False,False,Mountain West,ACC,HAW,CAL,62,25,home,3600,65,False,Sheraton Hawaiʻi Bowl,776.0000,630.5000,-145.5000
+401752939,2025-09-26,Houston,Oregon State,27-24,3,-25994,-7.2206,True,False,Big 12,Pac-12,HOU,ORST,248,204,away,3600,66,False,Week 5,775.0000,688.0000,-87.0000
+401754525,2025-09-06,Baylor,SMU,48-45,3,-23026,-6.3961,True,False,Big 12,ACC,BAY,SMU,239,2567,away,3600,48,False,Week 2,774.0000,688.0000,-86.0000
+401754618,2025-09-06,Syracuse,UConn,27-20,7,-22506,-6.2517,True,False,ACC,FBS Independents,SYR,CONN,183,41,home,3600,59,False,Week 2,773.0000,539.0000,-234.0000
+401752708,2025-09-20,Memphis,Arkansas,32-31,1,-21820,-6.0611,False,False,American Athletic,SEC,MEM,ARK,235,8,home,3600,75,False,Week 4,772.0000,769.0000,-3.0000
+401762830,2025-10-04,Ball State,Ohio,20-14,6,-21337,-5.9269,False,False,Mid-American,Mid-American,BALL,OHIO,2050,195,home,3600,118,False,Week 6,771.0000,585.5000,-185.5000
+401762846,2025-10-25,Kent State,Bowling Green,24-21,3,-20742,-5.7617,False,False,Mid-American,Mid-American,KENT,BGSU,2309,189,home,3600,76,False,Week 9,770.0000,688.0000,-82.0000
+401754547,2025-09-27,Louisville,Pittsburgh,34-27,7,-20636,-5.7322,False,False,ACC,ACC,LOU,PITT,97,221,away,3600,55,False,Week 5,769.0000,539.0000,-230.0000
+401761629,2025-10-18,Coastal Carolina,App State,45-37,8,-20317,-5.6436,False,False,Sun Belt,Sun Belt,CCU,APP,324,2026,away,3600,53,False,Week 8,768.0000,500.5000,-267.5000
+401761615,2025-09-27,Louisiana,Marshall,54-51,3,-20168,-5.6022,True,False,Sun Belt,Sun Belt,UL,MRSH,309,276,home,3600,173,False,Week 5,767.0000,688.0000,-79.0000
+401752944,2025-11-08,Sam Houston,Oregon State,21-17,4,-19781,-5.4947,False,False,Conference USA,Pac-12,SHSU,ORST,2534,204,away,3600,49,False,Week 11,766.0000,630.5000,-135.5000
+401762494,2025-10-25,Memphis,South Florida,34-31,3,-19638,-5.4550,False,False,American Athletic,American Athletic,MEM,USF,235,58,home,3600,51,False,Week 9,765.0000,688.0000,-77.0000
+401752884,2025-10-25,Rutgers,Purdue,27-24,3,-19595,-5.4431,False,False,Big Ten,Big Ten,RUTG,PUR,164,2509,away,3600,132,False,Week 9,764.0000,688.0000,-76.0000
+401757299,2025-11-08,Missouri State,Liberty,21-17,4,-19022,-5.2839,False,False,Conference USA,Conference USA,MOST,LIB,2623,2335,away,3600,60,False,Week 11,763.0000,630.5000,-132.5000
+401756882,2025-09-06,Army,Kansas State,24-21,3,-18789,-5.2192,False,False,American Athletic,Big 12,ARMY,KSU,349,2306,away,3600,84,False,Week 2,762.0000,688.0000,-74.0000
+401756959,2025-11-22,UCF,Oklahoma State,17-14,3,-18764,-5.2122,False,False,Big 12,Big 12,UCF,OKST,2116,197,home,3600,60,False,Week 13,761.0000,688.0000,-73.0000
+401756902,2025-09-26,Arizona State,TCU,27-24,3,-18736,-5.2044,False,False,Big 12,Big 12,ASU,TCU,9,2628,home,3600,340,False,Week 5,760.0000,688.0000,-72.0000
+401760422,2025-11-28,Boise State,Utah State,25-24,1,-18133,-5.0369,False,False,Mountain West,Mountain West,BOIS,USU,68,328,away,3600,114,False,Week 14,759.0000,769.0000,10.0000

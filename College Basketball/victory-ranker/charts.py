@@ -23,15 +23,17 @@ def lead_chart(game, steps, heading, sport):
     margins = np.array([*margins, margins[-1]])
     minutes = end / 60
     regulation = sport["regulation_minutes"]
-    lines_at = [*sport["breaks"], *([regulation] if game.overtime else [])]
+    timed_overtime = game.overtime and minutes > regulation
+    lines_at = [*sport["breaks"], *([regulation] if timed_overtime else [])]
+    final = game.final_margin  # after an untimed overtime, this is not the last margin on the clock
 
     with plt.rc_context(STYLE):
         fig, ax = plt.subplots(figsize=(10, 5.2))
-        low, high = min(margins.min(), 0), max(margins.max(), 0)
+        low, high = min(margins.min(), 0), max(margins.max(), final)
         pad = (high - low) * 0.12
         ax.set(xlim=(0, minutes), ylim=(low - pad, high + pad), ylabel=f"{game.winner} lead",
                xlabel=f"Minutes played (vertical line{'s' if len(lines_at) > 1 else ''}: {sport['breaks_label']}"
-                      + (" and overtime)" if game.overtime else ")"))
+                      + (" and overtime)" if timed_overtime else ")"))
         for color, base, height in ((AHEAD, 0, high + pad), (BEHIND, low - pad, pad - low)):
             half = Rectangle((0, base), minutes, height, transform=ax.transData)
             area = ax.fill_between(times, margins, 0, step="post", color=color, alpha=0.25, lw=0)
@@ -40,9 +42,12 @@ def lead_chart(game, steps, heading, sport):
             line.set_clip_path(half)
         ax.axhline(0, color=INK, lw=1.2, zorder=3)
         ax.axhline(game.avg_lead, color=INK, lw=1.2, ls=(0, (5, 4)), zorder=3)
-        ax.plot(minutes, margins[-1], "o", color=AHEAD, ms=6, zorder=4, clip_on=False)
+        if final != margins[-1]:
+            ax.plot([minutes, minutes], [margins[-1], final], color=AHEAD, lw=1.5, ls=":", clip_on=False)
+        ax.plot(minutes, final, "o", color=AHEAD, ms=6, zorder=4, clip_on=False)
         for value, text in ((game.avg_lead, f"Average lead\n{game.avg_lead:+.1f}"),
-                            (margins[-1], f"Final margin\n{margins[-1]:+d}")):
+                            (final, f"Final margin\n{final:+d}"
+                             + (" in overtime" if game.overtime and not timed_overtime else ""))):
             ax.annotate(text, (minutes, value), xytext=(9, 0), textcoords="offset points", va="center",
                         fontsize=10, annotation_clip=False)
         for minute in lines_at:

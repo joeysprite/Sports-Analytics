@@ -5,3 +5,4 @@
 # The victory ranker notebooks show team abbreviations, not logos, so they are committed in full too.
 victory_ranker.ipynb -filter
 victory_ranker_nfl.ipynb -filter
+victory_ranker_cfb.ipynb -filter

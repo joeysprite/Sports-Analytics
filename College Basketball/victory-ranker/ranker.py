@@ -2,14 +2,16 @@
 
     python ranker.py mbb      men's college basketball
     python ranker.py nfl      NFL
+    python ranker.py cfb      college football (FBS)
 
-Each sport has a loader module with two things:
+Each sport has a loader module with:
 
 SPORT          labels, output folder, gap limit and chart settings
 load_season()  returns (games, counts). Each game is a dict with game_id, date,
                home/away (name, _score, _conference, _abbr, _id), rows (see
                quality.py), periods, overtime, seconds_played, neutral_site and
                event. official_first_period is optional.
+check(game)    optional: replaces quality.check_game for this sport
 """
 import importlib
 import sys
@@ -20,8 +22,12 @@ import pandas as pd
 from lead_metric import score_control
 from quality import check_game, longest_gap
 
-# The NFL loader lives in the NFL folder
-sys.path.append(str(Path(__file__).resolve().parents[2] / "NFL" / "victory-ranker"))
+# The football loaders live in their own folders
+for folder in ("NFL", "College Football"):
+    sys.path.append(str(Path(__file__).resolve().parents[2] / folder / "victory-ranker"))
+
+# Games excluded only for one of these can still be scored, to show what was left out
+TIMING = {"gap with no plays", "score time in doubt"}
 
 
 def score_season(loader):
@@ -34,17 +40,20 @@ def score_season(loader):
     for game in games:
         rows, seconds = game["rows"], game["seconds_played"]
         final = (game["home_score"], game["away_score"])
-        steps, repairs, reasons = check_game(rows, final, game["periods"], seconds, max_gap)
+        if hasattr(loader, "check"):
+            steps, repairs, reasons = loader.check(game)
+        else:
+            steps, repairs, reasons = check_game(rows, final, game["periods"], seconds, max_gap)
         gap = longest_gap(sorted(row[0] for row in rows), seconds) if rows else None
         control = None
-        if not reasons or reasons == ["gap with no plays"]:
+        if set(reasons) <= TIMING:
             times, home, away = zip(*steps)
             control = score_control(times, home, away, *final, seconds)
 
         base = {key: game[key] for key in ("game_id", "date", "home", "away", "home_score", "away_score",
                                            "home_conference", "away_conference")}
         if reasons:
-            # For games excluded only for a gap, record what the metric would have been
+            # For games excluded only for timing, record what the metric would have been
             excluded.append({**base, "main_reason": reasons[0], "all_reasons": "; ".join(reasons),
                              "longest_gap": gap, "avg_lead_if_kept": control.avg_lead if control else None})
             continue
