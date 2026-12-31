@@ -1,0 +1,26 @@
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401812786,2025-11-07,UConn,UMass Lowell,110-47,63,101886,42.4525,False,False,Big East,America East,CONN,UML,41,2349,home,2400,31,False,,1.0000,4.0000,3.0000
+401817239,2025-11-03,Louisville,South Carolina State,104-45,59,95855,39.9396,False,False,ACC,MEAC,LOU,SCST,97,2569,home,2400,29,False,,2.0000,6.5000,4.5000
+401823903,2026-01-07,High Point,Gardner-Webb,104-49,55,90701,37.7921,False,False,Big South,Big South,HPU,GWEB,2272,2241,home,2400,33,False,,3.0000,16.0000,13.0000
+401819876,2025-12-03,Iowa State,Alcorn State,132-68,64,86988,36.2450,False,False,Big 12,SWAC,ISU,ALCN,66,2016,home,2400,32,False,,4.0000,3.0000,-1.0000
+401822763,2025-12-06,Liberty,Coppin State,92-50,42,82289,34.2871,False,False,Conference USA,MEAC,LIB,COPP,2335,2154,home,2400,31,False,,5.0000,92.0000,87.0000
+401823542,2025-11-17,Gonzaga,Southern Utah,122-50,72,81658,34.0242,False,False,WCC,WAC,GONZ,SUU,2250,253,home,2400,34,False,,6.0000,1.0000,-5.0000
+401827170,2025-11-03,Illinois,Jackson State,113-55,58,79850,33.2708,False,False,Big Ten,SWAC,ILL,JKST,356,2296,home,2400,35,False,,7.0000,9.5000,2.5000
+401819895,2025-12-08,Kansas State,Mississippi Valley State,108-49,59,77784,32.4100,False,False,Big 12,SWAC,KSU,MVSU,2306,2400,home,2400,35,False,,8.0000,6.5000,-1.5000
+401856523,2026-03-20,Florida,Prairie View A&M,114-55,59,75480,31.4500,False,True,SEC,SWAC,FLA,PV,57,2504,neutral,2400,31,False,NCAA Men's Basketball Championship - South Region - 1st Round,9.0000,6.5000,-2.5000
+401817191,2025-12-17,Saint Louis,Bethune-Cookman,112-53,59,75100,31.2917,False,False,Atlantic 10,SWAC,SLU,BCU,139,2065,home,2400,33,False,,10.0000,6.5000,-3.5000
+401809418,2025-11-23,Miami,Delaware State,97-41,56,75073,31.2804,False,False,ACC,MEAC,MIA,DSU,2390,2169,home,2400,34,False,,11.0000,13.0000,2.0000
+401823225,2025-11-07,Illinois,Florida Gulf Coast,113-70,43,75040,31.2667,False,False,Big Ten,Atlantic Sun,ILL,FGCU,356,526,home,2400,31,False,,12.0000,76.5000,64.5000
+401817245,2025-11-26,Louisville,NJIT,104-47,57,73901,30.7921,False,False,ACC,America East,LOU,NJIT,97,2885,home,2400,34,False,,13.0000,11.5000,-1.5000
+401827172,2025-11-05,Indiana,Alabama A&M,98-51,47,73801,30.7504,False,False,Big Ten,SWAC,IU,AAMU,84,2010,home,2400,33,False,,14.0000,44.0000,30.0000
+401822330,2025-11-07,Kentucky,Valparaiso,107-59,48,73628,30.6783,False,False,SEC,Missouri Valley,UK,VAL,96,2674,home,2400,33,False,,15.0000,37.0000,22.0000
+401826084,2025-12-29,Michigan,McNeese,112-71,41,72729,30.3038,False,False,Big Ten,Southland,MICH,MCN,130,2377,home,2400,33,False,,16.0000,109.0000,93.0000
+401823650,2025-12-14,Iowa,Western Michigan,91-51,40,72135,30.0562,False,False,Big Ten,MAC,IOWA,WMU,2294,2711,home,2400,35,False,,17.0000,130.0000,113.0000
+401813377,2025-11-21,Duke,Niagara,100-42,58,72049,30.0204,False,False,ACC,MAAC,DUKE,NIA,150,315,home,2400,35,False,Brotherhood Run,18.0000,9.5000,-8.5000
+401823498,2025-12-29,Auburn,Queens University,106-65,41,71981,29.9921,False,False,SEC,Atlantic Sun,AUB,QUC,2,2511,home,2400,44,False,,19.0000,109.0000,90.0000
+401826788,2025-11-21,Arkansas,Jackson State,115-61,54,71705,29.8771,False,False,SEC,SWAC,ARK,JKST,8,2296,home,2400,33,False,,20.0000,19.0000,-1.0000
+401827233,2025-11-08,Minnesota,Alcorn State,95-50,45,71466,29.7775,False,False,Big Ten,SWAC,MINN,ALCN,135,2016,home,2400,30,False,,21.0000,56.5000,35.5000
+401813260,2025-12-06,Illinois State,Chicago State,95-53,42,71032,29.5967,False,False,Missouri Valley,NEC,ILST,CHST,2287,2130,home,2400,35,False,,22.0000,92.0000,70.0000
+401813258,2025-11-23,Illinois State,Coastal Carolina,94-42,52,70819,29.5079,False,False,Missouri Valley,Sun Belt,ILST,CCU,2287,324,home,2400,37,False,,23.0000,22.5000,-0.5000
+401820830,2025-12-22,Butler,NJIT,101-52,49,69860,29.1083,False,False,Big East,America East,BUT,NJIT,2086,2885,home,2400,32,False,,24.0000,33.0000,9.0000
+401826850,2025-11-03,UAB,Mississippi Valley State,106-55,51,69812,29.0883,False,False,American,SWAC,UAB,MVSU,5,2400,home,2400,31,False,,25.0000,26.0000,1.0000

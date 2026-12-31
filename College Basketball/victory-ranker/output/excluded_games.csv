@@ -1,0 +1,133 @@
+game_id,date,home,away,home_score,away_score,home_conference,away_conference,main_reason,all_reasons,longest_gap,avg_lead_if_kept
+401804941,2026-02-21,Sam Houston,Jacksonville State,82,78,Conference USA,Conference USA,gap with no plays,gap with no plays,73.0000,3.3400
+401804948,2026-02-26,Louisiana Tech,Missouri State,72,70,Conference USA,Conference USA,gap with no plays,gap with no plays,81.0000,1.0554
+401805159,2026-01-01,UT Arlington,California Baptist,63,51,WAC,WAC,gap with no plays,gap with no plays,81.0000,3.5150
+401805164,2026-01-08,California Baptist,Utah Tech,84,72,WAC,WAC,gap with no plays,gap with no plays,65.0000,6.7179
+401805169,2026-01-15,Abilene Christian,California Baptist,58,74,WAC,WAC,gap with no plays,gap with no plays,70.0000,12.8737
+401805187,2026-02-05,Utah Valley,Abilene Christian,68,55,WAC,WAC,gap with no plays,gap with no plays,65.0000,7.4983
+401806352,2025-12-20,Tennessee Tech,UT Martin,62,86,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,79.0000,7.1154
+401806378,2025-12-03,Boston College,LSU,69,78,ACC,SEC,no play-by-play,no play-by-play,,
+401806417,2026-01-01,Little Rock,Tennessee Tech,77,58,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,63.0000,5.3692
+401806421,2026-01-03,Lindenwood,Southern Indiana,83,80,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,69.0000,4.6125
+401806424,2026-01-03,Southeast Missouri State,Western Illinois,73,50,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,140.0000,8.8571
+401806430,2026-01-08,Western Illinois,Tennessee State,68,90,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,79.0000,13.5733
+401806434,2026-01-10,Southern Indiana,UT Martin,56,73,Ohio Valley,Ohio Valley,no play-by-play,no play-by-play,,
+401806445,2026-01-17,Southeast Missouri State,SIU Edwardsville,55,68,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,77.0000,16.4821
+401806450,2026-01-22,Southeast Missouri State,Little Rock,70,65,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,77.0000,5.0529
+401806467,2026-01-31,Southern Indiana,SIU Edwardsville,46,58,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,65.0000,0.1325
+401806471,2026-02-05,Little Rock,Lindenwood,74,79,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,76.0000,0.4383
+401806511,2026-02-28,Southeast Missouri State,Tennessee Tech,89,73,Ohio Valley,Ohio Valley,gap with no plays,gap with no plays,67.0000,1.7821
+401807677,2026-01-08,Jacksonville,Queens University,51,77,Atlantic Sun,Atlantic Sun,gap with no plays,gap with no plays,124.0000,14.5463
+401807698,2026-01-22,Jacksonville,Bellarmine,70,77,Atlantic Sun,Atlantic Sun,gap with no plays,gap with no plays,75.0000,1.1383
+401807706,2026-01-23,Lipscomb,Florida Gulf Coast,86,71,Atlantic Sun,Atlantic Sun,gap with no plays,gap with no plays,64.0000,4.9067
+401807712,2026-01-29,Jacksonville,Lipscomb,70,65,Atlantic Sun,Atlantic Sun,gap with no plays,gap with no plays,68.0000,8.4592
+401807735,2026-02-11,Central Arkansas,Bellarmine,84,76,Atlantic Sun,Atlantic Sun,gap with no plays,gap with no plays,76.0000,-1.5967
+401807739,2026-02-14,Austin Peay,Bellarmine,90,70,Atlantic Sun,Atlantic Sun,gap with no plays,gap with no plays,74.0000,15.0529
+401807761,2026-02-25,West Georgia,Lipscomb,84,78,Atlantic Sun,Atlantic Sun,final score mismatch,final score mismatch,33.0000,
+401808171,2026-01-14,Missouri,Auburn,84,74,SEC,SEC,gap with no plays,gap with no plays,75.0000,3.6538
+401808246,2026-02-18,Missouri,Vanderbilt,81,80,SEC,SEC,gap with no plays,gap with no plays,65.0000,6.0279
+401808527,2026-02-07,Weber State,Northern Arizona,72,53,Big Sky,Big Sky,gap with no plays,gap with no plays,61.0000,6.7363
+401808693,2026-02-25,South Alabama,UL Monroe,89,54,Sun Belt,Sun Belt,gap with no plays,gap with no plays,74.0000,20.7396
+401808731,2025-12-01,Incarnate Word,McNeese,71,67,Southland,Southland,gap with no plays,gap with no plays,62.0000,4.7308
+401808966,2025-12-03,Stephen F. Austin,UT Rio Grande Valley,73,60,Southland,Southland,gap with no plays,gap with no plays,70.0000,7.8754
+401809323,2026-01-14,Samford,Furman,73,77,SoCon,SoCon,gap with no plays,gap with no plays,73.0000,1.6763
+401809328,2026-01-17,Furman,Wofford,70,74,SoCon,SoCon,gap with no plays,gap with no plays,61.0000,-3.3388
+401809339,2026-01-24,Samford,Chattanooga,75,64,SoCon,SoCon,gap with no plays,gap with no plays,64.0000,1.1438
+401809345,2026-01-29,Furman,Samford,78,73,SoCon,SoCon,gap with no plays,gap with no plays,62.0000,4.1950
+401809354,2026-02-04,UNC Greensboro,Western Carolina,81,78,SoCon,SoCon,gap with no plays,gap with no plays,72.0000,0.4650
+401811106,2025-11-20,Missouri,South Dakota,102,68,SEC,Summit League,gap with no plays,gap with no plays,72.0000,13.5679
+401812026,2026-01-22,Hampton,Monmouth,65,63,CAA,CAA,gap with no plays,gap with no plays,65.0000,3.2692
+401812651,2025-12-13,Binghamton,Central Connecticut,67,84,America East,NEC,gap with no plays,gap with no plays,100.0000,7.9683
+401813287,2025-11-09,Oklahoma State,Texas A&M,87,63,Big 12,SEC,gap with no plays,gap with no plays,65.0000,13.9533
+401813337,2026-01-30,Canisius,Marist,86,88,MAAC,MAAC,gap with no plays,gap with no plays,83.0000,-1.0144
+401813348,2025-11-12,Canisius,Mercyhurst,58,55,MAAC,NEC,gap with no plays,gap with no plays,111.0000,3.3454
+401813396,2026-03-01,Niagara,Merrimack,66,73,MAAC,MAAC,gap with no plays,gap with no plays,141.0000,4.4817
+401817167,2025-11-18,Yale,Rhode Island,77,86,Ivy League,Atlantic 10,gap with no plays,gap with no plays,85.0000,0.1254
+401817204,2025-12-13,Ohio,St. Bonaventure,88,83,MAC,Atlantic 10,gap with no plays,gap with no plays,178.0000,1.8015
+401817252,2025-11-03,NC State,North Carolina Central,114,66,ACC,MEAC,final score mismatch,final score mismatch,32.0000,
+401817253,2025-11-07,NC State,UAB,94,70,ACC,American,no play-by-play,no play-by-play,,
+401817529,2025-11-11,Michigan,Wake Forest,85,84,Big Ten,ACC,gap with no plays,gap with no plays,83.0000,2.1433
+401817662,2026-02-12,IU Indianapolis,Northern Kentucky,81,84,Horizon League,Horizon League,gap with no plays,gap with no plays,67.0000,-5.7996
+401818367,2025-11-07,New Haven,Columbia,53,71,NEC,Ivy League,gap with no plays,gap with no plays,68.0000,15.7517
+401818390,2026-01-17,Oral Roberts,Omaha,62,73,Summit League,Summit League,gap with no plays,gap with no plays,66.0000,6.3613
+401818408,2026-02-04,Kansas City,South Dakota,75,82,Summit League,Summit League,gap with no plays,gap with no plays,62.0000,-2.4026
+401819837,2025-12-03,BYU,California Baptist,91,60,Big 12,WAC,no play-by-play,no play-by-play,,
+401819844,2025-11-24,Cincinnati,NJIT,94,67,Big 12,America East,final score mismatch,final score mismatch,33.0000,
+401819912,2025-12-13,Utah,Mississippi State,74,82,Big 12,SEC,no play-by-play,no play-by-play,,
+401819921,2025-12-13,Ohio State,West Virginia,89,88,Big Ten,Big 12,gap with no plays,gap with no plays,82.0000,-4.1983
+401820189,2025-11-30,Loyola Maryland,Coppin State,95,84,Patriot League,MEAC,gap with no plays,gap with no plays,61.0000,6.9279
+401820195,2026-01-07,Army,Loyola Maryland,76,84,Patriot League,Patriot League,gap with no plays,gap with no plays,90.0000,2.9037
+401820216,2025-12-20,Mercyhurst,Binghamton,82,61,NEC,America East,gap with no plays,gap with no plays,107.0000,19.3188
+401820480,2026-01-31,Texas A&M-Corpus Christi,Houston Christian,73,71,Southland,Southland,gap with no plays,gap with no plays,61.0000,0.3154
+401820496,2026-01-10,Lamar,Incarnate Word,63,51,Southland,Southland,gap with no plays,gap with no plays,71.0000,4.8221
+401820608,2025-11-22,Binghamton,Maryland Eastern Shore,52,63,America East,MEAC,gap with no plays,gap with no plays,75.0000,9.4362
+401820610,2025-12-06,Binghamton,Le Moyne,63,78,America East,NEC,gap with no plays,gap with no plays,62.0000,10.4204
+401820640,2025-12-31,Syracuse,Clemson,61,64,ACC,ACC,gap with no plays,gap with no plays,62.0000,4.0187
+401820787,2026-03-07,Clemson,Georgia Tech,79,76,ACC,ACC,gap with no plays,gap with no plays,62.0000,-1.6413
+401820828,2025-12-06,Butler,Boise State,68,77,Big East,Mountain West,gap with no plays,gap with no plays,193.0000,1.7292
+401822310,2025-11-10,Milwaukee,Little Rock,92,72,Horizon League,Ohio Valley,gap with no plays,gap with no plays,66.0000,7.0354
+401822340,2025-11-15,Chicago State,UIC,63,67,NEC,Missouri Valley,gap with no plays,gap with no plays,75.0000,-1.5575
+401822351,2025-11-21,Stonehill,Lafayette,74,70,NEC,Patriot League,no play-by-play,no play-by-play,,
+401822766,2025-12-29,Coppin State,UMBC,59,93,MEAC,America East,gap with no plays,gap with no plays,77.0000,17.6400
+401822775,2026-02-14,North Carolina Central,Coppin State,56,58,MEAC,MEAC,gap with no plays,gap with no plays,75.0000,-1.9058
+401822873,2025-12-20,Creighton,Marquette,84,63,Big East,Big East,gap with no plays,gap with no plays,65.0000,13.6308
+401822944,2026-02-14,Creighton,Villanova,69,80,Big East,Big East,gap with no plays,gap with no plays,86.0000,9.0975
+401823011,2025-11-15,Cleveland State,Kent State,95,102,Horizon League,MAC,gap with no plays,gap with no plays,70.0000,1.7150
+401823051,2026-02-07,Morgan State,Maryland Eastern Shore,79,71,MEAC,MEAC,gap with no plays,gap with no plays,77.0000,2.4650
+401823404,2025-11-28,Robert Morris,Southern Utah,61,54,Horizon League,WAC,gap with no plays,gap with no plays,68.0000,10.9846
+401823469,2025-11-08,Toledo,Marshall,73,85,MAC,Sun Belt,gap with no plays,gap with no plays,72.0000,-1.0746
+401823475,2025-11-06,Auburn,Merrimack,95,57,SEC,MAAC,gap with no plays,gap with no plays,74.0000,18.0304
+401823528,2025-12-06,Abilene Christian,New Mexico State,77,69,WAC,Conference USA,gap with no plays,gap with no plays,69.0000,4.8783
+401823529,2025-12-16,Arizona,Abilene Christian,96,62,Big 12,WAC,gap with no plays,gap with no plays,96.0000,20.7975
+401823556,2025-11-15,Seattle U,Idaho State,83,74,WCC,Big Sky,gap with no plays,gap with no plays,61.0000,8.9838
+401823872,2025-12-11,UT Rio Grande Valley,UT Arlington,50,58,Southland,WAC,score goes down,score goes down; final score mismatch; periods missing or extra; gap with no plays,300.0000,
+401823939,2026-02-07,Presbyterian,Gardner-Webb,68,62,Big South,Big South,gap with no plays,gap with no plays,69.0000,-0.2104
+401824072,2025-11-26,Fresno State,Pepperdine,76,53,Mountain West,WCC,gap with no plays,gap with no plays,391.0000,6.9304
+401824857,2025-12-10,Utah Valley,Idaho State,73,69,WAC,Big Sky,gap with no plays,gap with no plays,61.0000,-1.2642
+401824863,2025-11-30,Lafayette,Monmouth,74,88,Patriot League,CAA,gap with no plays,gap with no plays,73.0000,12.6792
+401825474,2026-01-27,Michigan,Nebraska,75,72,Big Ten,Big Ten,gap with no plays,gap with no plays,66.0000,-4.1371
+401825506,2026-02-10,Illinois,Wisconsin,90,92,Big Ten,Big Ten,gap with no plays,gap with no plays,69.0000,-1.7504
+401826090,2025-12-13,Oregon,UC Davis,104,62,Big Ten,Big West,gap with no plays,gap with no plays,74.0000,30.3588
+401826698,2025-11-07,George Mason,Winthrop,96,90,Atlantic 10,Big South,gap with no plays,gap with no plays,62.0000,0.0683
+401826821,2026-02-04,Colgate,Army,69,55,Patriot League,Patriot League,gap with no plays,gap with no plays,62.0000,7.8079
+401826865,2026-01-19,Dartmouth,Princeton,71,69,Ivy League,Ivy League,gap with no plays,gap with no plays,63.0000,-3.1417
+401826892,2025-11-07,Seton Hall,Wagner,68,61,Big East,NEC,no play-by-play,no play-by-play,,
+401826942,2025-11-30,The Citadel,Presbyterian,41,69,SoCon,Big South,gap with no plays,gap with no plays,96.0000,19.1054
+401826943,2025-12-03,Wofford,Presbyterian,63,56,SoCon,Big South,gap with no plays,gap with no plays,68.0000,4.1733
+401827025,2026-01-17,Grambling,Southern,53,71,SWAC,SWAC,gap with no plays,gap with no plays,70.0000,11.1942
+401827030,2026-02-07,Southern,Alabama A&M,81,68,SWAC,SWAC,gap with no plays,gap with no plays,79.0000,8.4892
+401827034,2026-02-21,Southern,Grambling,87,73,SWAC,SWAC,gap with no plays,gap with no plays,86.0000,16.6812
+401827048,2026-01-10,Prairie View A&M,Mississippi Valley State,70,69,SWAC,SWAC,gap with no plays,gap with no plays,78.0000,-1.9888
+401827054,2026-01-31,Prairie View A&M,Texas Southern,85,78,SWAC,SWAC,gap with no plays,gap with no plays,170.0000,2.4821
+401827080,2026-02-26,Prairie View A&M,Jackson State,85,76,SWAC,SWAC,gap with no plays,gap with no plays,64.0000,1.3763
+401827097,2026-01-12,Florida A&M,Grambling,91,84,SWAC,SWAC,no play-by-play,no play-by-play,,
+401827108,2026-02-28,Grambling,Florida A&M,59,66,SWAC,SWAC,gap with no plays,gap with no plays,65.0000,7.1804
+401827123,2026-02-16,Jackson State,Bethune-Cookman,91,86,SWAC,SWAC,gap with no plays,gap with no plays,65.0000,2.4337
+401827213,2025-11-12,Texas State,UTSA,80,69,Sun Belt,American,gap with no plays,gap with no plays,66.0000,10.0388
+401827518,2025-11-08,UNC Greensboro,Elon,90,92,SoCon,CAA,gap with no plays,gap with no plays,65.0000,0.8211
+401827530,2025-12-16,UNC Greensboro,North Carolina A&T,65,71,SoCon,CAA,gap with no plays,gap with no plays,65.0000,6.3967
+401827619,2026-01-14,Arizona,Arizona State,89,82,Big 12,Big 12,gap with no plays,gap with no plays,65.0000,2.6008
+401828286,2025-12-13,New Mexico State,Tulsa,70,83,Conference USA,American,no play-by-play,no play-by-play,,
+401828356,2026-01-06,Dayton,George Washington,79,72,Atlantic 10,Atlantic 10,gap with no plays,gap with no plays,63.0000,-0.7992
+401828406,2026-02-01,Duquesne,Rhode Island,76,61,Atlantic 10,Atlantic 10,gap with no plays,gap with no plays,61.0000,8.3650
+401828455,2026-03-03,Richmond,Dayton,60,65,Atlantic 10,Atlantic 10,gap with no plays,gap with no plays,68.0000,5.5075
+401828689,2026-01-12,Morgan State,North Carolina Central,78,89,MEAC,MEAC,gap with no plays,gap with no plays,68.0000,3.6679
+401828934,2026-02-21,Fresno State,New Mexico,78,80,Mountain West,Mountain West,gap with no plays,gap with no plays,96.0000,-7.8021
+401829186,2026-01-04,Saint Mary's,Seattle U,93,76,WCC,WCC,gap with no plays,gap with no plays,78.0000,0.0317
+401829230,2026-02-04,Saint Mary's,San Diego,87,60,WCC,WCC,gap with no plays,gap with no plays,65.0000,19.0071
+401829289,2026-03-02,Delaware State,South Carolina State,59,61,MEAC,MEAC,gap with no plays,gap with no plays,81.0000,-0.6308
+401829315,2026-01-20,Nevada,San José State,87,54,Mountain West,Mountain West,gap with no plays,gap with no plays,84.0000,15.9496
+401829345,2025-11-07,Missouri,Southeast Missouri State,89,84,SEC,Ohio Valley,gap with no plays,gap with no plays,70.0000,1.7996
+401829398,2026-01-28,Lafayette,Bucknell,81,79,Patriot League,Patriot League,gap with no plays,gap with no plays,62.0000,-3.8729
+401829425,2025-11-15,Texas,Kansas City,71,55,SEC,Summit League,gap with no plays,gap with no plays,74.0000,10.9987
+401829426,2025-11-03,Texas A&M,Northwestern State,98,68,SEC,Southland,no play-by-play,no play-by-play,,
+401829487,2025-11-21,Western Illinois,Coastal Carolina,64,84,Ohio Valley,Sun Belt,gap with no plays,gap with no plays,77.0000,12.7538
+401829685,2025-11-06,South Alabama,Alcorn State,76,70,Sun Belt,SWAC,gap with no plays,gap with no plays,93.0000,-3.3617
+401830878,2025-11-28,VCU,Virginia Tech,86,68,Atlantic 10,ACC,gap with no plays,gap with no plays,71.0000,9.6738
+401831198,2025-11-25,Boise State,NC State,70,81,Mountain West,ACC,gap with no plays,gap with no plays,198.0000,4.2883
+401831227,2025-11-13,South Alabama,Central Michigan,66,64,Sun Belt,MAC,no play-by-play,no play-by-play,,
+401851206,2026-03-14,UMBC,Vermont,74,59,America East,America East,gap with no plays,gap with no plays,73.0000,1.5425
+401851489,2026-03-06,Murray State,UIC,79,92,Missouri Valley,Missouri Valley,no play-by-play,no play-by-play,,
+401851614,2026-03-11,Stephen F. Austin,McNeese,59,76,Southland,Southland,gap with no plays,gap with no plays,125.0000,13.0579
+401858319,2026-01-27,Prairie View A&M,Alabama A&M,60,80,SWAC,SWAC,gap with no plays,gap with no plays,149.0000,12.0358
+401858339,2026-03-17,Oklahoma State,Davidson,84,80,Big 12,Atlantic 10,gap with no plays,gap with no plays,63.0000,-3.1217

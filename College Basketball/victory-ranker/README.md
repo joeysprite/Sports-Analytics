@@ -1,0 +1,88 @@
+# Victory ranker
+
+Scores every win in a season by how thoroughly the winner controlled the game, not just by the final margin. This is men's college basketball, 2025-26. The [NFL version](../../NFL/victory-ranker/README.md) uses the same code.
+
+![Final margin against average lead](output/scatter_abbreviations.png)
+
+## The metric
+
+- **margin(t)** is the winner's score minus the loser's score after *t* seconds of game time. The winner is the team that won the final result.
+- **control_total** adds up margin × seconds, from start to finish, in point-seconds. The margin only changes when someone scores, so this is exact.
+- **avg_lead** is control_total divided by the seconds played, overtime included. This is the main ranking.
+
+Negative values are valid: the winner mostly trailed. For example, a team that trails by 10 for 39 minutes and then leads by 1 for the last minute has a control_total of -23,340 and an avg_lead of -9.725.
+
+## Findings
+
+- **Most dominant win:** UConn 110-47 UMass Lowell, an average lead of 42.5.
+- **Win with the lowest average lead:** Duquesne 79-77 Richmond, at -14.6. Duquesne trailed by as many as 30 and never led until the final buzzer.
+- **About 1 in 6 winners** (16%) trailed on average.
+- Average lead and final margin usually agree (correlation 0.80). The exceptions are the interesting part.
+
+## Data
+
+ESPN play-by-play and schedules, published by [sportsdataverse](https://github.com/sportsdataverse/sportsdataverse-data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is the data behind the R package hoopR. sportsdataverse names a season by its ending year, so 2025-26 is `2026`.
+
+Files are downloaded once to `data/`, which is not in the repo. The source files are updated from time to time, so a new download could change results slightly.
+
+## Which games are ranked
+
+| | Games |
+|---|---|
+| Scheduled | 6,318 |
+| Postponed or canceled | 18 |
+| Against a non-Division I team (ignored) | 548 |
+| **Division I games** | **5,752** |
+| Excluded for data quality | 132 (2.3%) |
+| **Ranked** | **5,620** |
+
+| Reason for exclusion | Games |
+|---|---|
+| More than 60 seconds with no recorded play | 116 |
+| No play-by-play | 12 |
+| Last score doesn't match the official final | 3 |
+| Score goes down and can't be explained | 1 |
+
+A game is also excluded if time runs backward or a period is missing. No other game failed those checks. Every excluded game is listed in `output/excluded_games.csv`.
+
+**The 60-second limit** is two full shot clocks. The longest gap in a typical game is 34 seconds. The metric assumes the score holds still between plays, so missing plays would distort it. The limit is strict: a 120-second limit would exclude 26 games instead of 132. Two of the games it drops would otherwise make a top 25: Oregon 104-62 UC Davis (dominant) and New Mexico 80-78 Fresno State (lowest average lead).
+
+**Score repairs.** In 6 ranked games, the score goes down among plays that share one clock time, because plays are out of order or a basket was changed. The last score is used unless the next play shows that the highest score was right. Every case is listed in `output/repaired_scores.csv`.
+
+**Smaller conferences lose more games.** Games between two major-conference teams (ACC, Big 12, Big East, Big Ten, SEC) were excluded 1.4% of the time, against 2.5% for games with no major team. The Ohio Valley (7.7%), WAC (6.6%) and SWAC (5.7%) lost the largest share. Those leagues are slightly under-represented in the rankings.
+
+**Independent check.** The halftime score matches the official one in all 5,620 ranked games.
+
+## Limitations
+
+- **The metric ignores when the lead happened.** A 10-point lead in the first half counts the same as one in the last minute.
+- **It does not adjust for opponent strength.** The most dominant wins are mostly strong teams beating much weaker ones.
+- It averages points, not the chance of winning.
+- Play times are entered by hand, so small timing errors carry through.
+
+## Running it
+
+Tested with Python 3.10.
+
+```
+pip install -r requirements.txt
+python ranker.py mbb      # downloads the data, then writes the tables and charts to output/
+python ranker.py nfl      # the same for the NFL, in NFL/victory-ranker/
+python hand_check.py mbb  # recomputes three games independently (or nfl)
+pytest
+```
+
+Or open `victory_ranker.ipynb` and run it from top to bottom.
+
+| File | What it does |
+|---|---|
+| `lead_metric.py` | The metric. Works for any sport |
+| `quality.py` | The quality checks. Works for any sport |
+| `mbb_loader.py` | Basketball data, game clock and settings |
+| `download.py` | Downloads each raw file once |
+| `ranker.py` | Scores the season and saves the tables |
+| `charts.py` | Draws the charts |
+| `hand_check.py` | Recomputes three games per sport without using the code above |
+| `conferences_2025_26.csv` | Basketball conference names for that season |
+
+`output/scatter_logos.png` uses team logos, which are trademarked, so it stays out of the repo. It needs the logos saved by `scrape logos.ipynb`.

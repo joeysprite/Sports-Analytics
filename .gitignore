@@ -7,3 +7,11 @@ __pycache__/
 
 # MoneyPuck's data: download your own copy from https://moneypuck.com/data.htm
 NHL/data/
+
+# Victory ranker: raw downloads, and the chart that shows team logos
+**/victory-ranker/data/
+**/victory-ranker/output/**/scatter_logos.png
+.pytest_cache/
+
+# nflverse play-by-play: the notebooks download it when they run
+NFL/data/

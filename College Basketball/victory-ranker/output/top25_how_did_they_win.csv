@@ -1,0 +1,26 @@
+game_id,date,winner,loser,final_score,final_margin,control_total,avg_lead,overtime,neutral_site,winner_conference,loser_conference,winner_abbr,loser_abbr,winner_id,loser_id,winner_at,seconds_played,longest_gap,score_repaired,event,avg_lead_rank,margin_rank,rank_difference
+401828464,2026-03-07,Duquesne,Richmond,79-77,2,-35084,-14.6183,False,False,Atlantic 10,Atlantic 10,DUQ,RICH,2184,257,home,2400,33,False,,5620.0000,5213.0000,-407.0000
+401830204,2026-01-10,Belmont,Drake,78-76,2,-25770,-10.7375,False,False,Missouri Valley,Missouri Valley,BEL,DRKE,2057,2181,away,2400,31,False,,5619.0000,5213.0000,-406.0000
+401813770,2025-12-20,Northern Illinois,Central Michigan,74-73,1,-24142,-10.0592,False,False,MAC,MAC,NIU,CMU,2459,2117,home,2400,32,False,,5618.0000,5488.5000,-129.5000
+401804881,2026-01-14,Louisiana Tech,Middle Tennessee,59-58,1,-23770,-9.9042,False,False,Conference USA,Conference USA,LT,MTSU,2348,2393,home,2400,40,False,,5617.0000,5488.5000,-128.5000
+401856577,2026-03-29,UConn,Duke,73-72,1,-23141,-9.6421,False,True,Big East,ACC,CONN,DUKE,41,150,neutral,2400,31,False,NCAA Men's Basketball Championship - East Region - Elite 8,5616.0000,5488.5000,-127.5000
+401817687,2026-02-28,Wright State,Northern Kentucky,92-91,1,-22639,-9.4329,False,False,Horizon League,Horizon League,WRST,NKU,2750,94,away,2400,32,False,,5615.0000,5488.5000,-126.5000
+401808472,2026-01-10,Idaho,Montana State,92-89,3,-22621,-9.4254,False,False,Big Sky,Big Sky,IDHO,MTST,70,147,home,2400,36,False,,5614.0000,4896.5000,-717.5000
+401822916,2026-01-24,Georgetown,Providence,81-78,3,-22200,-9.2500,False,False,Big East,Big East,GTWN,PROV,46,2507,away,2400,36,False,,5613.0000,4896.5000,-716.5000
+401823829,2026-02-13,UNLV,Boise State,86-83,3,-24924,-9.2311,True,False,Mountain West,Mountain West,UNLV,BOIS,2439,68,away,2700,31,False,,5612.0000,4896.5000,-715.5000
+401830116,2025-11-23,UNC Greensboro,Youngstown State,68-62,6,-22119,-9.2163,False,True,SoCon,Horizon League,UNCG,YSU,2430,2754,neutral,2400,30,False,Jacksonville Classic,5611.0000,3875.0000,-1736.0000
+401814581,2026-02-24,Kent State,Central Michigan,83-81,2,-22095,-9.2063,False,False,MAC,MAC,KENT,CMU,2309,2117,home,2400,37,False,,5610.0000,5213.0000,-397.0000
+401808609,2026-01-10,James Madison,Old Dominion,70-69,1,-22069,-9.1954,False,False,Sun Belt,Sun Belt,JMU,ODU,256,295,home,2400,36,False,,5609.0000,5488.5000,-120.5000
+401826070,2025-11-16,Cleveland State,Radford,87-82,5,-21606,-9.0025,False,True,Horizon League,Big South,CLE,RAD,325,2515,neutral,2400,34,False,Greenbrier Tip-Off - River Division,5608.0000,4195.5000,-1412.5000
+401814502,2026-01-03,Ohio,Eastern Michigan,68-67,1,-20730,-8.6375,False,False,MAC,MAC,OHIO,EMU,195,2199,away,2400,35,False,,5607.0000,5488.5000,-118.5000
+401809135,2026-02-19,Cal State Fullerton,UC Davis,93-92,1,-20309,-8.4621,False,False,Big West,Big West,CSUF,UCD,2239,302,home,2400,44,False,,5606.0000,5488.5000,-117.5000
+401825478,2026-01-28,Wisconsin,Minnesota,67-63,4,-19958,-8.3158,False,False,Big Ten,Big Ten,WIS,MINN,275,135,home,2400,36,False,,5605.0000,4544.0000,-1061.0000
+401823860,2025-11-26,Wagner,Manhattan,103-101,2,-22281,-8.2522,True,False,NEC,MAAC,WAG,MAN,2681,2363,away,2700,32,False,,5604.0000,5213.0000,-391.0000
+401820814,2025-12-14,East Carolina,Buffalo,73-70,3,-19794,-8.2475,False,False,American,MAC,ECU,BUF,151,2084,home,2400,31,False,,5603.0000,4896.5000,-706.5000
+401828404,2026-01-31,George Mason,St. Bonaventure,77-73,4,-19729,-8.2204,False,False,Atlantic 10,Atlantic 10,GMU,SBU,2244,179,away,2400,33,False,,5602.0000,4544.0000,-1058.0000
+401827670,2026-02-07,TCU,Kansas State,84-82,2,-19670,-8.1958,False,False,Big 12,Big 12,TCU,KSU,2628,2306,home,2400,33,False,,5601.0000,5213.0000,-388.0000
+401808169,2026-01-14,Kentucky,LSU,75-74,1,-19553,-8.1471,False,False,SEC,SEC,UK,LSU,96,99,away,2400,33,False,,5600.0000,5488.5000,-111.5000
+401824394,2026-02-18,Lafayette,Holy Cross,86-83,3,-19426,-8.0942,False,False,Patriot League,Patriot League,LAF,HC,322,107,away,2400,33,False,,5599.0000,4896.5000,-702.5000
+401812012,2026-01-10,UNC Wilmington,Stony Brook,75-71,4,-19422,-8.0925,False,False,CAA,CAA,UNCW,STBK,350,2619,away,2400,36,False,,5598.0000,4544.0000,-1054.0000
+401851589,2026-03-08,East Tennessee State,Western Carolina,69-67,2,-19302,-8.0425,False,True,SoCon,SoCon,ETSU,WCU,2193,2717,neutral,2400,33,False,SoCon Championship - Semifinal,5597.0000,5213.0000,-384.0000
+401814582,2026-02-24,Ball State,Massachusetts,74-73,1,-20864,-7.7274,True,False,MAC,MAC,BALL,MASS,2050,113,home,2700,32,False,,5596.0000,5488.5000,-107.5000

@@ -1,0 +1,32 @@
+conference_id,conference,major
+1,America East,False
+2,ACC,True
+3,Atlantic 10,False
+4,Big East,True
+5,Big Sky,False
+6,Big South,False
+7,Big Ten,True
+8,Big 12,True
+9,Big West,False
+10,CAA,False
+11,Conference USA,False
+12,Ivy League,False
+13,MAAC,False
+14,MAC,False
+16,MEAC,False
+18,Missouri Valley,False
+19,NEC,False
+20,Ohio Valley,False
+22,Patriot League,False
+23,SEC,True
+24,SoCon,False
+25,Southland,False
+26,SWAC,False
+27,Sun Belt,False
+29,WCC,False
+30,WAC,False
+44,Mountain West,False
+45,Horizon League,False
+46,Atlantic Sun,False
+49,Summit League,False
+62,American,False
