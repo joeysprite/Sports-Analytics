@@ -1,0 +1,6 @@
+# Team logos are trademarked: keep them local only.
+# Re-download from source_url in each team_logos.csv.
+**/admin/logos/
+
+.ipynb_checkpoints/
+__pycache__/
