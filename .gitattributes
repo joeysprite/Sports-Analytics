@@ -1,0 +1,4 @@
+# Chart notebooks are committed without outputs, because the charts show trademarked logos.
+# The logo notebook has no images in its output, so it is committed in full.
+*.ipynb filter=strip-outputs
+"scrape logos.ipynb" -filter
