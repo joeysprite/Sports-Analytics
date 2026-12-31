@@ -6,6 +6,10 @@ from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib.patches import Rectangle
 from PIL import Image
 
+# Notebooks change some chart settings when the first figure opens, which would blur the text on the first chart.
+# Opening and closing a blank figure gets that out of the way.
+plt.close(plt.figure())
+
 INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
 AHEAD, BEHIND = "#257de0", "#e0403a"  # winner leading, winner trailing
 DOTS = "#b8b8b8"
