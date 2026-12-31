@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lead_metric import score_control  # noqa: E402
 import ranker  # noqa: E402, F401  (makes the NFL folder importable)
 import cfb_loader  # noqa: E402
+import game_report  # noqa: E402
 import mbb_loader  # noqa: E402
 import nfl_loader  # noqa: E402
 import quality  # noqa: E402
@@ -164,6 +165,34 @@ def test_pipeline_each_team_leads_for_half(sport):
     half = (GAME if sport == "mbb" else 3600) // 2
     game = play_made_up_game(sport, {0: [(0, 3)], half: [(3, 3), (6, 3)]}, (6, 3))
     assert (game.winner, game.control_total, game.avg_lead, game.avg_gap) == ("home", 0, 0, 3)
+
+
+# ---------------------------------------------------------------- the one-game report
+
+def test_key_facts():
+    # Behind 0-3, ties it, ahead 6-3, behind 6-10, then ahead for good with a minute left
+    timeline = [(0, 0, 0), (300, 0, 3), (600, 3, 3), (900, 6, 3), (1200, 6, 10), (3540, 13, 10)]
+    facts = game_report.key_facts(timeline, 3600)
+    assert facts == {"led": 360, "tied": 600, "trailed": 2640, "biggest_lead": (3, 900), "biggest_deficit": (4, 1200),
+                     "lead_changes": 3, "ties": 1, "ahead_for_good": 3540}
+
+
+def test_key_facts_when_tied_after_regulation():
+    facts = game_report.key_facts([(0, 0, 0), (300, 0, 7), (3000, 7, 7)], 3600)
+    assert facts["ahead_for_good"] is None and facts["lead_changes"] == 0 and facts["ties"] == 1
+
+
+@pytest.mark.parametrize("settings, elapsed, expected", [
+    (SPORT, 0, "1st half 20:00"), (SPORT, 1200, "1st half 0:00"), (SPORT, 2399, "2nd half 0:01"),
+    (nfl_loader.SPORT, 1275, "Q2 8:45"), (nfl_loader.SPORT, 3984, "overtime, 6:24 in"),
+])
+def test_report_clock(settings, elapsed, expected):
+    assert game_report.clock(elapsed, settings) == expected
+
+
+def test_timelines_keep_only_score_changes():
+    table = ranker.score_timelines({7: [(0, 0, 0), (30, 2, 0), (60, 2, 0), (90, 2, 3)]})
+    assert table.to_numpy().tolist() == [["7", 0, 0, 0], ["7", 30, 2, 0], ["7", 90, 2, 3]]
 
 
 # ---------------------------------------------------------------- the clock

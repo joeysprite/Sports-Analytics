@@ -11,6 +11,8 @@ NHL/data/
 # Victory ranker: raw downloads, and the chart that shows team logos
 **/victory-ranker/data/
 **/victory-ranker/output/**/scatter_logos.png
+# One-game reports, made on request by game_report.py
+**/victory-ranker/output/games/
 .pytest_cache/
 
 # nflverse play-by-play: the notebooks download it when they run

@@ -35,6 +35,17 @@ The tests score made-up games whose answers can be worked out by hand. The two m
 
 `hand_check.py` does the same for four real games per sport, using separate code.
 
+## Look up one game
+
+`ranker.py` stores every ranked game, including every score. `game_report.py` then gives you what you need to write about any one of them, without downloading or scoring anything again:
+
+```
+python game_report.py mbb --find Duquesne    # list a team's games and their numbers (add a date to narrow it)
+python game_report.py mbb 401856600          # one game: the 2026 championship
+```
+
+It saves four files in `output/games/<game number>/`: the lead chart, the chart of both scores, `summary.md` (rankings, biggest lead and deficit, lead changes, and when the winner went ahead for good) and `scoring.csv` (every score). College game numbers are ESPN's, the ones in its web addresses. If a game was left out for bad data, it tells you why.
+
 ## Data
 
 ESPN play-by-play and schedules, published by [sportsdataverse](https://github.com/sportsdataverse/sportsdataverse-data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is the data behind the R package hoopR. sportsdataverse names a season by its ending year, so 2025-26 is `2026`.
@@ -98,6 +109,7 @@ Or open `victory_ranker.ipynb` and run it from top to bottom.
 | `download.py` | Downloads each raw file once |
 | `ranker.py` | Scores the season and saves the tables |
 | `charts.py` | Draws the charts |
+| `game_report.py` | Charts and key facts for any one game |
 | `hand_check.py` | Recomputes four games per sport without using the code above |
 | `conferences_2025_26.csv` | Basketball conference names for that season |
 

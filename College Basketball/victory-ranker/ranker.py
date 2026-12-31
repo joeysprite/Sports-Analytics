@@ -110,6 +110,20 @@ def rankings(games, top=25, disagreements=15):
     }
 
 
+def score_timelines(steps_by_game):
+    """Every score change in every ranked game, winner's score first. game_report.py reads this."""
+    rows = []
+    for game_id, steps in steps_by_game.items():
+        score_at = {0: (0, 0), **{t: (won, lost) for t, won, lost in steps}}
+        previous = None
+        for t, score in score_at.items():
+            if score != previous:
+                rows.append((str(game_id), t, *score))
+                previous = score
+    table = pd.DataFrame(rows, columns=["game_id", "elapsed", "winner_score", "loser_score"])
+    return table.astype({"elapsed": "int32", "winner_score": "int16", "loser_score": "int16"})
+
+
 def save_tables(season, extra=None):
     """Save every table as a CSV. `extra` is a dict of more tables to save, by name."""
     output = season["sport"]["output"]
@@ -123,6 +137,7 @@ def save_tables(season, extra=None):
     }
     for name, table in tables.items():
         table.to_csv(output / f"{name}.csv", index=False, float_format="%.4f", encoding="utf-8")
+    score_timelines(season["steps"]).to_parquet(output / "score_timelines.parquet", index=False)
     return lists
 
 

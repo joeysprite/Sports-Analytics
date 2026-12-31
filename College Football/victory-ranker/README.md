@@ -68,6 +68,7 @@ The metric, quality checks and charts are shared with basketball, so download th
 cd "College Basketball/victory-ranker"
 pip install -r requirements.txt
 python ranker.py cfb      # downloads the data, then writes the tables and charts to College Football/victory-ranker/output/
+python game_report.py cfb 401769076       # one game: the 2026 championship
 python hand_check.py cfb  # recomputes four games independently
 pytest
 ```

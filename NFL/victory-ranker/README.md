@@ -44,6 +44,7 @@ The metric, quality checks and charts are shared with basketball, so download th
 cd "College Basketball/victory-ranker"
 pip install -r requirements.txt
 python ranker.py nfl      # downloads the data, then writes the tables and charts to NFL/victory-ranker/output/
+python game_report.py nfl 2025_22_SEA_NE  # one game: the Super Bowl
 python hand_check.py nfl  # recomputes four games independently
 pytest
 ```

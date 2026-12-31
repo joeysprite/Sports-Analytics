@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib.patches import Rectangle
+from matplotlib.ticker import MaxNLocator
 from PIL import Image
 
 # Notebooks change some chart settings when the first figure opens, which would blur the text on the first chart.
@@ -94,10 +95,12 @@ def score_chart(game, steps, heading, sport):
     times, won, lost = score_lines(game, steps)
     minutes = times[-1]
     finals = [int(score) for score in game.final_score.split("-")]
+    names = []
 
     with plt.rc_context(STYLE):
         fig, ax = plt.subplots(figsize=(10, 5.2))
         ax.set(xlim=(0, minutes), ylim=(0, finals[0] * 1.08), ylabel="Points")
+        ax.yaxis.set_major_locator(MaxNLocator("auto", steps=[1, 2, 5, 10], integer=True))
         ax.fill_between(times, lost, np.maximum(won, lost), step="post", color=AHEAD, alpha=0.25, lw=0)
         ax.fill_between(times, lost, np.minimum(won, lost), step="post", color=BEHIND, alpha=0.25, lw=0)
         apart = push_apart(finals[1], finals[0], ax.get_ylim(), 15)
@@ -107,11 +110,14 @@ def score_chart(game, steps, heading, sport):
             if final != scores[-1]:  # points from an untimed overtime
                 ax.plot([minutes, minutes], [scores[-1], final], color=color, lw=1.5, ls=":", clip_on=False)
             ax.plot(minutes, final, "o", color=color, ms=6, zorder=4, clip_on=False)
-            ax.annotate(f"{name} {final}", (minutes, final), xytext=(9, shift), textcoords="offset points",
-                        va="center", fontsize=10, fontweight="bold" if name == game.winner else "normal",
-                        annotation_clip=False)
+            names.append(ax.annotate(f"{name} {final}", (minutes, final), xytext=(9, shift), va="center",
+                                     textcoords="offset points", fontsize=10, annotation_clip=False,
+                                     fontweight="bold" if name == game.winner else "normal"))
         finish_chart(fig, ax, game, heading, sport)
-        fig.subplots_adjust(left=0.08, right=0.80, top=0.83, bottom=0.15)
+        # Leave room for the longer name
+        renderer = fig.canvas.get_renderer()
+        widest = max(name.get_window_extent(renderer).width for name in names) / fig.bbox.width
+        fig.subplots_adjust(left=0.08, right=min(0.80, 0.98 - widest), top=0.83, bottom=0.15)
     return fig
 
 
