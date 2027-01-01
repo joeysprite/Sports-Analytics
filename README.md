@@ -50,7 +50,7 @@ These are frequencies, not proof of cause. They don't adjust for field position,
 
 2. Run `scrape logos.ipynb` once to save the logos.
 3. For the NHL notebooks only, go to [MoneyPuck's data page](https://moneypuck.com/data.htm), download the game-level file for all teams and all seasons, and save it as `NHL/data/all_teams.csv`. Both NHL notebooks use this one file. Please download it by hand, because MoneyPuck requires permission for automated downloads.
-4. Open a notebook and run all cells. To update the NHL results later, replace the file and run it again. The NFL notebooks download their own data, about 230 MB the first time, and check for new games on every run.
+4. Open a notebook and run all cells. To update the NHL results later, replace the file and run it again. The NFL notebooks download their own data, about 230 MB the first time, and check for new games on every run. `NFL/refresh_notebooks.py` re-runs the five NFL drive notebooks, so they can refresh on a schedule.
 
 ## Website data
 
